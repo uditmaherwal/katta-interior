@@ -118,7 +118,7 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
-h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dt, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 
 :focus-visible {
@@ -1346,17 +1346,20 @@ ul, ol { padding: 0; list-style: none; }
 }
 .hotspot-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
   gap: 24px;
-  align-items: stretch;
+  align-items: start;
 }
 .hotspot-canvas {
   position: relative;
+  width: 100%;
+  min-width: 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--bg-obsidian);
   border: 1px solid var(--border-strong);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
+  max-height: 540px;
   box-shadow: var(--shadow-md);
 }
 .hotspot-canvas > img {
@@ -1409,6 +1412,7 @@ ul, ol { padding: 0; list-style: none; }
 .hotspot-pin.active::before { background: #FFFFFF; transform: scale(0.85); }
 
 .hotspot-sidebar {
+  min-width: 0;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -1632,6 +1636,11 @@ ul, ol { padding: 0; list-style: none; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-top: 18px;
+}
+.recent-grid .product-card {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: cardIn 320ms var(--ease) both;
 }
 
 @media (max-width: 960px) {
@@ -1865,6 +1874,9 @@ ul, ol { padding: 0; list-style: none; }
   gap: clamp(24px, 3vw, 40px);
   align-items: start;
 }
+.shop-layout > * {
+  min-width: 0;
+}
 .filter-panel {
   position: sticky;
   top: 136px;
@@ -1876,6 +1888,8 @@ ul, ol { padding: 0; list-style: none; }
   gap: 22px;
   max-height: calc(100vh - 156px);
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 .filter-group h4 {
   font-family: var(--font-mono);

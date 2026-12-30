@@ -1242,9 +1242,6 @@
       if (state.brands.length) list = list.filter((p) => state.brands.includes(p.brandSlug));
       if (state.onlyNew) list = list.filter((p) => p.isNew);
       if (state.maxPrice) list = list.filter((p) => p.price <= state.maxPrice);
-      if (state.maxPrice) {
-        chips.push(`<span class="active-chip">Under ${formatINR(state.maxPrice)} <button type="button" data-clear-price aria-label="Remove price filter">×</button></span>`);
-      }
       if (state.q) {
         const hits = new Set(matchProducts(state.q).map((x) => x.id));
         list = list.filter((p) => hits.has(p.id));
