@@ -365,6 +365,53 @@
     });
   }
 
+  const REDUCED_MOTION = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE_POINTER = () => window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function flyToCart(sourceEl, imgSrc) {
+    if (REDUCED_MOTION() || !sourceEl || !imgSrc) return;
+    const cartBtn = document.getElementById('open-cart-btn')?.offsetParent
+      ? document.getElementById('open-cart-btn')
+      : document.getElementById('mb-cart-btn');
+    if (!cartBtn) return;
+
+    const card = sourceEl.closest('.product-card, .qv-grid') || sourceEl;
+    const srcImg = card.querySelector('img') || sourceEl;
+    const from = srcImg.getBoundingClientRect();
+    const to = cartBtn.getBoundingClientRect();
+    if (!from.width || !to.width) return;
+
+    const ghost = document.createElement('img');
+    ghost.src = imgSrc;
+    ghost.className = 'fly-ghost';
+    const size = Math.min(82, Math.max(48, from.width * 0.42));
+    const startX = from.left + from.width / 2 - size / 2;
+    const startY = from.top + from.height / 2 - size / 2;
+    const endX = to.left + to.width / 2 - size / 2;
+    const endY = to.top + to.height / 2 - size / 2;
+    const dx = endX - startX;
+    const dy = endY - startY;
+
+    ghost.style.width = `${size}px`;
+    ghost.style.height = `${size}px`;
+    ghost.style.left = `${startX}px`;
+    ghost.style.top = `${startY}px`;
+    document.body.appendChild(ghost);
+
+    const anim = ghost.animate([
+      { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 0.96 },
+      { transform: `translate3d(${dx * 0.55}px, ${Math.min(dy * 0.45, -70)}px, 0) scale(0.72) rotate(-6deg)`, opacity: 0.9, offset: 0.55 },
+      { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.18) rotate(8deg)`, opacity: 0.15 },
+    ], {
+      duration: 620,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    });
+    anim.onfinish = () => {
+      ghost.remove();
+      popBadges('[data-cart-badge]');
+    };
+  }
+
   function addToCart(id, qty = 1, triggerBtn = null) {
     const p = findProduct(id);
     if (!p) return;
@@ -373,7 +420,8 @@
     else cart.push({ id, qty });
     saveCart();
     renderCart();
-    popBadges('[data-cart-badge]');
+    if (triggerBtn) flyToCart(triggerBtn, p.image);
+    else popBadges('[data-cart-badge]');
     if (triggerBtn && triggerBtn.matches('button')) {
       const orig = triggerBtn.dataset.origText || triggerBtn.textContent.trim();
       triggerBtn.dataset.origText = orig;
@@ -408,12 +456,34 @@
     popBadges('[data-wish-badge]');
   }
 
+  let lastRenderedTotal = 0;
+
+  function animateTotalValue(el, from, to) {
+    if (!el) return;
+    if (REDUCED_MOTION() || from === to) {
+      el.textContent = formatINR(to);
+      lastRenderedTotal = to;
+      return;
+    }
+    const start = performance.now();
+    const dur = 340;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = formatINR(Math.round(from + (to - from) * eased));
+      if (t < 1) requestAnimationFrame(step);
+      else { el.textContent = formatINR(to); lastRenderedTotal = to; }
+    };
+    requestAnimationFrame(step);
+  }
+
   function renderCart() {
     const body = document.getElementById('cart-body');
     const foot = document.getElementById('cart-foot');
     if (!body || !foot) return;
 
     if (!cart.length) {
+      lastRenderedTotal = 0;
       body.innerHTML = `
         <div class="drawer-empty">
           <p>Your cart is empty. Browse materials or send us your carpenter’s list on WhatsApp.</p>
@@ -455,7 +525,7 @@
     foot.innerHTML = `
       <div class="drawer-total">
         <span>Subtotal <small class="muted">(incl. GST)</small></span>
-        <strong>${formatINR(total)}</strong>
+        <strong id="cart-subtotal-val">${formatINR(lastRenderedTotal)}</strong>
       </div>
       <p style="font-size:12px;color:var(--ink-muted);">Free delivery on every order. Pay online or via UPI on Delivery.</p>
       <a class="btn btn-whatsapp btn-block" href="${waUrl(waText)}" target="_blank" rel="noopener">
@@ -463,6 +533,7 @@
       </a>
       <button type="button" class="btn btn-outline btn-sm btn-block" id="clear-cart-btn">Clear cart</button>
     `;
+    animateTotalValue(document.getElementById('cart-subtotal-val'), lastRenderedTotal, total);
   }
 
   function renderWish() {
@@ -994,6 +1065,7 @@
           </div>`;
       } else {
         grid.innerHTML = list.map(productCardHTML).join('');
+        window._kattaWireShimmer?.(grid);
         observeReveals();
       }
     }
@@ -1179,6 +1251,124 @@
     window.addEventListener('scroll', sweepVisible, { passive: true });
   }
 
+  /* ---------- Architectural Motion & Tactile Effects ---------- */
+  function initHiTechEffects() {
+    // 1. Add subtle film grain overlay to obsidian bands
+    document.querySelectorAll('.hero, .quote-band, .page-hero').forEach((sec) => {
+      if (!sec.querySelector('.obsidian-grain')) {
+        const g = document.createElement('div');
+        g.className = 'obsidian-grain';
+        g.setAttribute('aria-hidden', 'true');
+        sec.prepend(g);
+      }
+    });
+
+    // 2. Shimmer skeleton until lazy images finish decoding
+    const wireImgShimmer = (root = document) => {
+      root.querySelectorAll('.product-media img, .idea-media img, .blog-media img').forEach((img) => {
+        const box = img.parentElement;
+        if (!box) return;
+        if (img.complete && img.naturalWidth > 0) {
+          box.classList.remove('img-loading');
+          return;
+        }
+        box.classList.add('img-loading');
+        const done = () => box.classList.remove('img-loading');
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      });
+    };
+    wireImgShimmer();
+    window._kattaWireShimmer = wireImgShimmer;
+
+    if (REDUCED_MOTION() || !FINE_POINTER()) return;
+
+    // 3. Cursor-tracking spotlight on obsidian bands & feature cards
+    const attachSpotlight = (selector) => {
+      document.querySelectorAll(selector).forEach((el) => {
+        let raf = false;
+        let lx = 0; let ly = 0;
+        el.addEventListener('pointermove', (e) => {
+          lx = e.clientX; ly = e.clientY;
+          if (raf) return;
+          raf = true;
+          requestAnimationFrame(() => {
+            const r = el.getBoundingClientRect();
+            const px = ((lx - r.left) / Math.max(1, r.width)) * 100;
+            const py = ((ly - r.top) / Math.max(1, r.height)) * 100;
+            el.style.setProperty('--mx', `${px.toFixed(1)}%`);
+            el.style.setProperty('--my', `${py.toFixed(1)}%`);
+            raf = false;
+          });
+        }, { passive: true });
+      });
+    };
+    attachSpotlight('.hero, .quote-band, .cat-card, .trust-card');
+
+    // 4. 3D perspective tilt + specular sheen on laminate preview & hero mosaic tiles
+    const attachTilt = (selector, maxDeg) => {
+      document.querySelectorAll(selector).forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / Math.max(1, r.width);
+          const ny = (e.clientY - r.top) / Math.max(1, r.height);
+          const rx = (0.5 - ny) * maxDeg * 2;
+          const ry = (nx - 0.5) * maxDeg * 2;
+          el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+          el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+          el.style.setProperty('--sx', `${(nx * 100).toFixed(1)}%`);
+          el.style.setProperty('--sy', `${(ny * 100).toFixed(1)}%`);
+        }, { passive: true });
+        el.addEventListener('pointerleave', () => {
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '0deg');
+        });
+      });
+    };
+    attachTilt('.lookbook-preview', 4.5);
+    attachTilt('.hero-mosaic .mosaic-tile', 6);
+
+    // 5. Scroll-linked parallax drift on hero mosaic columns (GPU translate3d)
+    const hero = document.querySelector('.hero');
+    const tiles = [...document.querySelectorAll('.hero-mosaic .mosaic-tile')];
+    if (hero && tiles.length === 9) {
+      let pTick = false;
+      const updateParallax = () => {
+        pTick = false;
+        if (window.innerWidth <= 900) {
+          tiles.forEach((t) => t.style.setProperty('--py', '0px'));
+          return;
+        }
+        const y = window.scrollY;
+        const maxH = hero.offsetHeight + 200;
+        if (y > maxH) return;
+        const progress = Math.min(1, Math.max(0, y / Math.max(1, hero.offsetHeight)));
+        tiles.forEach((t, i) => {
+          const col = i % 3;
+          const offset = col === 1 ? progress * -22 : progress * 12;
+          t.style.setProperty('--py', `${offset.toFixed(1)}px`);
+        });
+      };
+      window.addEventListener('scroll', () => {
+        if (!pTick) { pTick = true; requestAnimationFrame(updateParallax); }
+      }, { passive: true });
+    }
+
+    // 6. Magnetic spring pull on primary CTAs & floating WhatsApp FAB
+    document.querySelectorAll('.hero-ctas .btn, .quote-form .btn, .wa-float').forEach((btn) => {
+      btn.classList.add('btn-magnetic');
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const ox = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 9;
+        const oy = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 9;
+        btn.style.transform = `translate3d(${ox.toFixed(1)}px, ${oy.toFixed(1)}px, 0)`;
+      }, { passive: true });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
   /* ---------- Boot ---------- */
   renderShell();
   wireHeaderEvents();
@@ -1193,4 +1383,5 @@
   else if (page === 'contact') initContact();
 
   observeReveals();
+  initHiTechEffects();
 })();
