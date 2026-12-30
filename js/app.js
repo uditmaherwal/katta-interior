@@ -146,6 +146,7 @@
                 <input id="header-search-input" type="search" autocomplete="off"
                   placeholder="Search hinge, kabja, walnut, 1 inch pipe…"
                   aria-label="Search products" />
+                <button type="button" class="search-kbd" id="open-cmd-btn" aria-label="Open command search">⌘K</button>
               </form>
               <div class="search-results-dropdown" id="search-dropdown" role="listbox"></div>
             </div>
@@ -309,6 +310,21 @@
           <div class="modal-card">
             <button type="button" class="modal-close" data-close-ui aria-label="Close article">${ICON.close}</button>
             <div id="article-content"></div>
+          </div>
+        </div>
+
+        <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick search command palette" aria-hidden="true">
+          <div class="cmd-dialog">
+            <div class="cmd-head">
+              ${ICON.search}
+              <input id="cmd-input" type="search" autocomplete="off" placeholder="Search products, departments, guides, or actions…" aria-label="Command palette search" />
+              <button type="button" class="search-kbd" id="close-cmd-btn">Esc</button>
+            </div>
+            <div class="cmd-list" id="cmd-list" role="listbox"></div>
+            <div class="cmd-foot">
+              <span>↑↓ Navigate · Enter to open</span>
+              <span>Katta Interiors Quick Search</span>
+            </div>
           </div>
         </div>
       `;
@@ -599,6 +615,8 @@
   /* ---------- UI Overlay Management ---------- */
   function closeAllUI() {
     document.getElementById('ui-backdrop')?.classList.remove('open');
+    document.getElementById('cmd-backdrop')?.classList.remove('open');
+    document.getElementById('cmd-backdrop')?.setAttribute('aria-hidden', 'true');
     document.querySelectorAll('.drawer, .modal').forEach((el) => {
       el.classList.remove('open');
       el.setAttribute('aria-hidden', 'true');
@@ -1119,15 +1137,52 @@
       });
     }
 
-    // Material list WhatsApp quote form
+    // Material list WhatsApp quote form + Voice-to-List (progressive enhancement)
     const quoteForm = document.getElementById('material-quote-form');
     const quoteInput = document.getElementById('material-list-input');
+    const voiceBtn = document.getElementById('voice-list-btn');
     document.querySelectorAll('[data-example-list]').forEach((chip) => {
       chip.addEventListener('click', () => {
         if (quoteInput) quoteInput.value = chip.dataset.exampleList;
         quoteInput?.focus();
       });
     });
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec && voiceBtn && quoteInput) {
+      voiceBtn.hidden = false;
+      let rec = null;
+      let active = false;
+      voiceBtn.addEventListener('click', () => {
+        if (active && rec) { rec.stop(); return; }
+        try {
+          rec = new SpeechRec();
+          rec.lang = 'en-IN';
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
+          active = true;
+          voiceBtn.classList.add('listening');
+          voiceBtn.querySelector('span').textContent = 'Listening…';
+          rec.onresult = (ev) => {
+            const said = ev.results?.[0]?.[0]?.transcript?.trim();
+            if (said) {
+              quoteInput.value = (quoteInput.value.trim() ? quoteInput.value.trim() + '\n' : '') + said;
+              toast('Added spoken note to your list');
+            }
+          };
+          rec.onerror = () => toast('Could not hear clearly — please try again');
+          rec.onend = () => {
+            active = false;
+            voiceBtn.classList.remove('listening');
+            voiceBtn.querySelector('span').textContent = 'Speak list';
+          };
+          rec.start();
+        } catch {
+          active = false;
+          voiceBtn.classList.remove('listening');
+          voiceBtn.querySelector('span').textContent = 'Speak list';
+        }
+      });
+    }
     quoteForm?.addEventListener('submit', (e) => {
       e.preventDefault();
       const list = quoteInput?.value.trim();
@@ -1136,6 +1191,90 @@
         : `Hi Katta Interiors, I would like a quote for my interior material list.`;
       window.open(waUrl(msg), '_blank', 'noopener');
     });
+
+    // Interactive Finish Moodboard Pairing Bar (Surface Studio)
+    const mbSlots = document.getElementById('moodboard-slots');
+    const mbWa = document.getElementById('moodboard-wa-btn');
+    if (mbSlots && mbWa) {
+      const louversPool = D.products.filter((p) => p.category === 'louvers-panels');
+      const locksPool = D.products.filter((p) => p.category === 'digital-lock' || p.category === 'digital-push-pull-lock');
+      let idxLam = 0; let idxLou = 0; let idxLck = 0;
+      const renderMoodboard = () => {
+        const lam = D.laminateSwatches[idxLam % D.laminateSwatches.length];
+        const lou = louversPool[idxLou % louversPool.length];
+        const lck = locksPool[idxLck % locksPool.length];
+        if (!lam || !lou || !lck) return;
+        mbSlots.innerHTML = `
+          <button type="button" class="mood-slot" data-cycle="lam" title="Click to cycle laminate">
+            <img src="${esc(lam.image)}" alt="${esc(lam.name)}" />
+            <div><small>Laminate ↻</small><strong>${esc(lam.name)} (${esc(lam.code)})</strong></div>
+          </button>
+          <button type="button" class="mood-slot" data-cycle="lou" title="Click to cycle louver">
+            <img class="${thumbCls(lou)}" src="${esc(lou.image)}" alt="${esc(lou.name)}" />
+            <div><small>Louver ↻</small><strong>${esc(lou.name)}</strong></div>
+          </button>
+          <button type="button" class="mood-slot" data-cycle="lck" title="Click to cycle lock">
+            <img class="${thumbCls(lck)}" src="${esc(lck.image)}" alt="${esc(lck.name)}" />
+            <div><small>Hardware ↻</small><strong>${esc(lck.name)}</strong></div>
+          </button>
+        `;
+        mbWa.href = waUrl(`Hi Katta Interiors, please quote this finish combo:\n• Laminate: ${lam.name} (${lam.code})\n• Louver: ${lou.brand} ${lou.name}\n• Hardware: ${lck.brand} ${lck.name}`);
+      };
+      renderMoodboard();
+      mbSlots.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-cycle]');
+        if (!b) return;
+        if (b.dataset.cycle === 'lam') idxLam += 1;
+        else if (b.dataset.cycle === 'lou') idxLou += 1;
+        else idxLck += 1;
+        renderMoodboard();
+      });
+    }
+
+    // Live Wall & Material Calculator
+    const calcWrap = document.getElementById('material-calculator');
+    if (calcWrap) {
+      const wInput = document.getElementById('calc-width');
+      const hInput = document.getElementById('calc-height');
+      const areaEl = document.getElementById('calc-area');
+      const qtyEl = document.getElementById('calc-qty');
+      const qtyLabelEl = document.getElementById('calc-qty-label');
+      const adhEl = document.getElementById('calc-adhesive');
+      const estEl = document.getElementById('calc-est-price');
+      const waEl = document.getElementById('calc-wa-btn');
+      let calcType = 'louvers';
+
+      const recompute = () => {
+        const w = Math.max(1, parseFloat(wInput.value) || 0);
+        const h = Math.max(1, parseFloat(hInput.value) || 0);
+        const area = w * h;
+        const buffered = area * 1.1; // 10% wastage buffer
+        const isLouver = calcType === 'louvers';
+        const unitArea = isLouver ? 16 : 32; // 8×2 ft vs 8×4 ft
+        const unitLabel = isLouver ? 'Louver panels' : 'Laminate sheets';
+        const unitPrice = isLouver ? 990 : 3750;
+        const qty = Math.max(1, Math.ceil(buffered / unitArea));
+        const adhPacks = Math.max(1, Math.ceil(area / 65));
+        const est = qty * unitPrice + adhPacks * 140;
+
+        areaEl.textContent = Math.round(area).toLocaleString('en-IN');
+        qtyEl.textContent = String(qty);
+        qtyLabelEl.textContent = unitLabel;
+        adhEl.textContent = String(adhPacks);
+        estEl.textContent = formatINR(est);
+        waEl.href = waUrl(`Hi Katta Interiors, I need a quote for this wall:\n• Material: ${isLouver ? 'Fluted Louver Panels (8×2 ft)' : 'Sunmica Laminate Sheets (8×4 ft)'}\n• Wall size: ${w} ft × ${h} ft (${Math.round(area)} sq ft)\n• Recommended qty (incl. 10% buffer): ${qty} ${unitLabel.toLowerCase()} + ${adhPacks} adhesive pack(s)\n• Approximate estimate: ${formatINR(est)}`);
+      };
+      calcWrap.querySelectorAll('[data-calc-type]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          calcType = btn.dataset.calcType;
+          calcWrap.querySelectorAll('[data-calc-type]').forEach((x) => x.classList.toggle('active', x === btn));
+          recompute();
+        });
+      });
+      wInput?.addEventListener('input', recompute);
+      hInput?.addEventListener('input', recompute);
+      recompute();
+    }
 
     // Trust icons
     document.querySelectorAll('[data-icon]').forEach((el) => {
@@ -1323,6 +1462,8 @@
       applyAndRender();
       document.getElementById('filter-panel')?.classList.remove('open');
       document.getElementById('ui-backdrop')?.classList.remove('open');
+    document.getElementById('cmd-backdrop')?.classList.remove('open');
+    document.getElementById('cmd-backdrop')?.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     });
     brandList.addEventListener('change', () => {
@@ -1612,9 +1753,144 @@
     });
   }
 
+  /* ---------- ⌘K Command Palette ---------- */
+  function initCommandPalette() {
+    const backdrop = document.getElementById('cmd-backdrop');
+    const input = document.getElementById('cmd-input');
+    const listEl = document.getElementById('cmd-list');
+    if (!backdrop || !input || !listEl) return;
+
+    let activeIdx = 0;
+    let currentItems = [];
+
+    const quickActions = [
+      { kind: 'action', title: 'Open Cart', meta: 'Review items & checkout on WhatsApp', icon: ICON.bag, run: () => { closeCmd(); renderCart(); openPanel('cart-drawer'); } },
+      { kind: 'action', title: 'Open Wishlist', meta: 'Saved materials to compare', icon: ICON.heart, run: () => { closeCmd(); renderWish(); openPanel('wish-drawer'); } },
+      { kind: 'action', title: 'Toggle Light / Dark Theme', meta: 'Switch showroom appearance', icon: ICON.sun, run: () => { closeCmd(); document.getElementById('theme-toggle')?.click(); } },
+      { kind: 'action', title: 'Wall Material Calculator', meta: 'Estimate louver panels or laminate sheets', icon: ICON.grid, run: () => { closeCmd(); window.location.href = 'index.html#material-calculator'; } },
+      { kind: 'action', title: 'Send Material List on WhatsApp', meta: 'Reply with one combined quote', icon: ICON.wa, run: () => { closeCmd(); window.open(waUrl('Hi Katta Interiors, I would like a quote for my material list.'), '_blank', 'noopener'); } },
+    ];
+
+    const buildResults = (q) => {
+      const term = q.trim().toLowerCase();
+      const groups = [];
+      if (!term) {
+        groups.push({ label: 'Quick actions', items: quickActions });
+        groups.push({
+          label: 'Popular departments',
+          items: D.categories.slice(0, 6).map((c) => ({
+            kind: 'cat', title: c.name, meta: c.desc, img: c.image, studio: true,
+            run: () => { window.location.href = `shop.html?category=${encodeURIComponent(c.slug)}`; },
+          })),
+        });
+      } else {
+        const prodHits = matchProducts(term).slice(0, 6);
+        if (prodHits.length) {
+          groups.push({
+            label: 'Products',
+            items: prodHits.map((p) => ({
+              kind: 'product', title: p.name, meta: `${p.brand} · ${p.categoryLabel}`,
+              price: formatINR(p.price), img: p.image, studio: p.mediaStyle !== 'bleed' && p.mediaStyle !== 'swatch',
+              run: () => { closeCmd(); openQuickView(p.id); },
+            })),
+          });
+        }
+        const catHits = D.categories.filter((c) => `${c.name} ${c.desc}`.toLowerCase().includes(term)).slice(0, 4);
+        if (catHits.length) {
+          groups.push({
+            label: 'Departments',
+            items: catHits.map((c) => ({
+              kind: 'cat', title: c.name, meta: c.desc, img: c.image, studio: true,
+              run: () => { window.location.href = `shop.html?category=${encodeURIComponent(c.slug)}`; },
+            })),
+          });
+        }
+        const actHits = quickActions.filter((a) => `${a.title} ${a.meta}`.toLowerCase().includes(term));
+        if (actHits.length) groups.push({ label: 'Actions', items: actHits });
+      }
+
+      currentItems = [];
+      if (!groups.length) {
+        listEl.innerHTML = `<div class="search-empty">No quick matches for “${esc(q)}”. Press Enter to search on WhatsApp.</div>`;
+        return;
+      }
+      listEl.innerHTML = groups.map((g) => {
+        const rows = g.items.map((item) => {
+          const idx = currentItems.push(item) - 1;
+          return `
+            <button type="button" class="cmd-item ${idx === 0 ? 'active' : ''}" data-cmd-idx="${idx}" role="option">
+              <span class="cmd-item-thumb ${item.studio ? 'is-studio' : ''}">
+                ${item.img ? `<img src="${esc(item.img)}" alt="" />` : item.icon}
+              </span>
+              <span class="cmd-item-meta">
+                <strong>${esc(item.title)}</strong>
+                <small>${esc(item.meta)}</small>
+              </span>
+              <span class="cmd-item-price">${item.price ? esc(item.price) : '↵'}</span>
+            </button>
+          `;
+        }).join('');
+        return `<div class="cmd-group-label">${esc(g.label)}</div>${rows}`;
+      }).join('');
+      activeIdx = 0;
+    };
+
+    const setActive = (idx) => {
+      if (!currentItems.length) return;
+      activeIdx = (idx + currentItems.length) % currentItems.length;
+      listEl.querySelectorAll('.cmd-item').forEach((el, i) => {
+        el.classList.toggle('active', i === activeIdx);
+        if (i === activeIdx) el.scrollIntoView({ block: 'nearest' });
+      });
+    };
+
+    const openCmd = () => {
+      closeAllUI();
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      input.value = '';
+      buildResults('');
+      setTimeout(() => input.focus(), 40);
+    };
+    const closeCmd = () => {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    document.getElementById('open-cmd-btn')?.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation(); openCmd();
+    });
+    document.getElementById('close-cmd-btn')?.addEventListener('click', closeCmd);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeCmd(); });
+    input.addEventListener('input', () => buildResults(input.value));
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIdx + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIdx - 1); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (currentItems[activeIdx]) currentItems[activeIdx].run();
+        else if (input.value.trim()) window.open(waUrl('Hi Katta Interiors, do you stock: ' + input.value.trim()), '_blank', 'noopener');
+      } else if (e.key === 'Escape') { closeCmd(); }
+    });
+    listEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cmd-idx]');
+      if (btn) currentItems[Number(btn.dataset.cmdIdx)]?.run();
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeCmd();
+        else openCmd();
+      }
+    });
+  }
+
   /* ---------- Boot ---------- */
   renderShell();
   wireHeaderEvents();
+  initCommandPalette();
   updateBadges();
 
   const page = getPage();

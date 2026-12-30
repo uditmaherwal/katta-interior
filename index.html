@@ -18,10 +18,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=3" />
-  <script src="js/theme-init.js?v=3"></script>
-  <script src="js/data.js?v=3" defer></script>
-  <script src="js/app.js?v=3" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <script src="js/theme-init.js?v=4"></script>
+  <script src="js/data.js?v=4" defer></script>
+  <script src="js/app.js?v=4" defer></script>
 </head>
 <body data-page="home">
   <div id="site-header-mount"></div>
@@ -130,6 +130,16 @@
           </div>
         </div>
       </div>
+
+      <!-- Interactive Moodboard Pairing Bar -->
+      <div class="container">
+        <div class="moodboard-bar reveal" id="moodboard-bar" aria-label="Finish pairing moodboard">
+          <div class="moodboard-slots" id="moodboard-slots"></div>
+          <a class="btn btn-whatsapp" id="moodboard-wa-btn" href="https://wa.me/918005708058" target="_blank" rel="noopener">
+            Quote this combo
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- Interactive "Shop the Room" Hotspots (IKEA-inspired) -->
@@ -148,15 +158,69 @@
       </div>
     </section>
 
-    <!-- Material List WhatsApp Quote -->
+    <!-- Live Wall & Material Calculator + Material List WhatsApp Quote -->
     <section class="section" id="material-list">
-      <div class="container">
+      <div class="container" style="display:grid;gap:24px;">
+        <div class="calc-card reveal" id="material-calculator">
+          <div class="calc-controls">
+            <div>
+              <span class="eyebrow">Quick Estimator</span>
+              <h2 class="display-md" style="margin-top:10px;">How much material do you need?</h2>
+              <p class="muted" style="font-size:14px;margin-top:6px;">Enter wall dimensions in feet for an instant sheet/panel count including a 10% wastage buffer.</p>
+            </div>
+            <div class="calc-type-toggle" role="group" aria-label="Material type">
+              <button type="button" class="calc-type-btn active" data-calc-type="louvers">
+                <strong>Fluted Louver Panels</strong>
+                <span>Standard 8 × 2 ft (16 sq ft)</span>
+              </button>
+              <button type="button" class="calc-type-btn" data-calc-type="sunmica">
+                <strong>Sunmica Laminates</strong>
+                <span>Standard 8 × 4 ft (32 sq ft)</span>
+              </button>
+            </div>
+            <div class="calc-dims">
+              <div class="field">
+                <label for="calc-width">Wall width (ft)</label>
+                <input id="calc-width" type="number" min="1" max="200" step="0.5" value="12" />
+              </div>
+              <div class="field">
+                <label for="calc-height">Wall height (ft)</label>
+                <input id="calc-height" type="number" min="1" max="50" step="0.5" value="10" />
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-output">
+            <dl class="calc-metrics">
+              <div>
+                <dt id="calc-area">120</dt>
+                <dd>Sq ft area</dd>
+              </div>
+              <div>
+                <dt id="calc-qty">9</dt>
+                <dd id="calc-qty-label">Louver panels</dd>
+              </div>
+              <div>
+                <dt id="calc-adhesive">2</dt>
+                <dd>Adhesive packs</dd>
+              </div>
+            </dl>
+            <div class="calc-estimate-row">
+              <span>Estimated material cost (incl. GST)</span>
+              <strong id="calc-est-price">₹9,000</strong>
+            </div>
+            <a class="btn btn-light btn-block" id="calc-wa-btn" href="https://wa.me/918005708058" target="_blank" rel="noopener">
+              Send estimate to WhatsApp
+            </a>
+          </div>
+        </div>
+
         <div class="quote-band reveal">
           <div>
             <span class="eyebrow">Bulk &amp; Project Quote</span>
             <h2 class="display-lg">Kaam chal raha hai? Send us the list.</h2>
             <p>
-              Skip the rounds of the market. Type or paste what your carpenter or electrician has
+              Skip the rounds of the market. Type, paste, or dictate what your carpenter or electrician has
               asked for, in Hindi or English, and we’ll reply on WhatsApp with one combined quote.
             </p>
             <div class="quote-examples">
@@ -169,7 +233,13 @@
             </div>
           </div>
           <form class="quote-form" id="material-quote-form">
-            <label for="material-list-input">Your list (Hindi or English)</label>
+            <div class="quote-label-row">
+              <label for="material-list-input">Your list (Hindi or English)</label>
+              <button type="button" class="voice-btn" id="voice-list-btn" hidden aria-label="Dictate material list">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                <span>Speak list</span>
+              </button>
+            </div>
             <textarea id="material-list-input" placeholder="20 sunmica sheets, walnut 0.8mm&#10;40 soft close kabja&#10;12 drawer channel, 18 inch&#10;6 ceiling fans&#10;1 digital lock, main door"></textarea>
             <button type="submit" class="btn btn-whatsapp btn-lg btn-block">
               Get a price on WhatsApp
