@@ -1161,7 +1161,7 @@
           rec.maxAlternatives = 1;
           active = true;
           voiceBtn.classList.add('listening');
-          voiceBtn.querySelector('span').textContent = 'Listening…';
+          voiceBtn.setAttribute('aria-pressed', 'true');
           rec.onresult = (ev) => {
             const said = ev.results?.[0]?.[0]?.transcript?.trim();
             if (said) {
@@ -1173,13 +1173,13 @@
           rec.onend = () => {
             active = false;
             voiceBtn.classList.remove('listening');
-            voiceBtn.querySelector('span').textContent = 'Speak list';
+            voiceBtn.setAttribute('aria-pressed', 'false');
           };
           rec.start();
         } catch {
           active = false;
           voiceBtn.classList.remove('listening');
-          voiceBtn.querySelector('span').textContent = 'Speak list';
+          voiceBtn.setAttribute('aria-pressed', 'false');
         }
       });
     }

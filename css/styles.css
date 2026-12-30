@@ -2054,25 +2054,24 @@ ul, ol { padding: 0; list-style: none; }
 }
 .quote-label-row label { margin-bottom: 0; }
 .voice-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: var(--radius-full);
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
   border: 1px solid rgba(246, 242, 235, 0.24);
   background: rgba(246, 242, 235, 0.08);
   color: #F6F2EB;
-  font-size: 12px;
-  font-weight: 500;
-  transition: background-color var(--transition), border-color var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), transform 180ms var(--ease);
 }
-.voice-btn:hover { background: rgba(207, 162, 110, 0.25); border-color: #CFA26E; }
+.voice-btn:hover { background: rgba(207, 162, 110, 0.25); border-color: #CFA26E; transform: scale(1.06); }
 .voice-btn.listening {
   background: #C23B2B;
   border-color: #F28B82;
   color: #FFFFFF;
 }
-.voice-btn svg { width: 14px; height: 14px; }
+.voice-btn svg { width: 15px; height: 15px; }
 
 @media (max-width: 960px) {
   .moodboard-bar,
