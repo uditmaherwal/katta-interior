@@ -1,0 +1,1196 @@
+/* ==========================================================================
+   Katta Interiors — Shared Storefront Engine
+   Header, Mega-Menu, Live Search, Cart/Wishlist Drawers, Quick-View,
+   Blog Reader, Material List Quote, Shop Filtering & WhatsApp Checkout
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const D = window.KATTA_DATA;
+  if (!D) return;
+
+  const CART_KEY = 'katta-cart-v1';
+  const WISH_KEY = 'katta-wish-v1';
+  const THEME_KEY = 'katta-theme';
+
+  /* ---------- Utilities ---------- */
+  const esc = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const formatINR = (n) => {
+    const num = Number(n) || 0;
+    const hasDec = Math.abs(num % 1) > 0.001;
+    return '₹' + num.toLocaleString('en-IN', {
+      minimumFractionDigits: hasDec ? 2 : 0,
+      maximumFractionDigits: hasDec ? 2 : 0,
+    });
+  };
+
+  const waUrl = (msg) =>
+    `https://wa.me/${D.site.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+
+  const readStore = (key, fallback) => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch { return fallback; }
+  };
+  const writeStore = (key, val) => {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  };
+
+  const getPage = () => document.body.dataset.page || 'home';
+  const findProduct = (id) => D.products.find((p) => p.id === id);
+
+  /* ---------- State ---------- */
+  let cart = readStore(CART_KEY, []);       // [{ id, qty }]
+  let wishlist = readStore(WISH_KEY, []);   // [id, ...]
+
+  const saveCart = () => { writeStore(CART_KEY, cart); updateBadges(); };
+  const saveWish = () => { writeStore(WISH_KEY, wishlist); updateBadges(); };
+
+  /* ---------- Toast ---------- */
+  let toastTimer;
+  function toast(msg) {
+    let el = document.getElementById('katta-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'katta-toast';
+      el.className = 'toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  /* ---------- Icons ---------- */
+  const ICON = {
+    brand: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5a1 1 0 0 1 1-1h2l5 6 5-6h2a1 1 0 0 1 1 1v15"/><path d="M4 12l8-7 8 7"/><path d="M9 20v-5h6v5"/></svg>`,
+    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+    heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+    bag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+    moon: `<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>`,
+    sun: `<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    chevron: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
+    close: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+    home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+    grid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>`,
+    phone: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+    wa: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.9 9.9 0 1 0 12.04 2Zm5.78 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.1-1.8-.11a16.4 16.4 0 0 1-1.64-.6c-2.89-1.25-4.78-4.17-4.92-4.36-.15-.2-1.18-1.56-1.18-2.98 0-1.42.74-2.12 1-2.4.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.51-.1.2-.15.32-.3.5-.14.17-.3.38-.43.5-.15.15-.3.3-.13.6.17.28.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.3.14.47.12.64-.08.17-.19.74-.86.94-1.16.2-.29.39-.24.66-.14.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"/></svg>`,
+    arrow: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>`,
+    mapPin: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    truck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>`,
+    shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>`,
+    refresh: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`,
+  };
+
+  /* ---------- Render Shared Shell ---------- */
+  function renderShell() {
+    const page = getPage();
+    const headerMount = document.getElementById('site-header-mount');
+    const footerMount = document.getElementById('site-footer-mount');
+
+    const topCats = D.categories.slice(0, 4);
+    const footerCats = D.categories.slice(0, 6);
+    const megaCols = [
+      D.categories.slice(0, 2),
+      D.categories.slice(2, 3),
+      D.categories.slice(3, 6),
+      D.categories.slice(6),
+    ];
+
+    if (headerMount) {
+      headerMount.innerHTML = `
+        <div class="topbar">
+          <div class="container topbar-inner">
+            <p class="topbar-note"><strong>Free shipping</strong> on every order. No minimum. Jaipur delivery.</p>
+            <div class="topbar-links">
+              <a href="${D.site.phoneHref}">${ICON.phone}<span>${D.site.phoneDisplay}</span></a>
+              <a href="${waUrl('Hi Katta Interiors, I have a question.')}" target="_blank" rel="noopener">
+                ${ICON.wa.replace('<svg ', '<svg width="14" height="14" ')}<span>Ask on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <header class="site-header" id="site-header">
+          <div class="container header-main">
+            <a class="brand" href="index.html" aria-label="Katta Interiors Home">
+              <span class="brand-mark">${ICON.brand}</span>
+              <span class="brand-wordmark">
+                <strong>KATTA</strong>
+                <span>Interior</span>
+              </span>
+            </a>
+
+            <div class="header-search">
+              <form class="search-box" id="header-search-form" role="search">
+                ${ICON.search}
+                <input id="header-search-input" type="search" autocomplete="off"
+                  placeholder="Search hinge, kabja, walnut, 1 inch pipe…"
+                  aria-label="Search products" />
+              </form>
+              <div class="search-results-dropdown" id="search-dropdown" role="listbox"></div>
+            </div>
+
+            <div class="header-actions">
+              <button type="button" class="icon-btn theme-toggle" id="theme-toggle"
+                aria-label="Toggle color theme" title="Switch light / dark theme">
+                ${ICON.moon}${ICON.sun}
+              </button>
+              <button type="button" class="icon-btn" id="open-wish-btn" aria-label="Open wishlist">
+                ${ICON.heart}
+                <span class="label-desktop">Wishlist</span>
+                <span class="count-badge" data-wish-badge data-count="0">0</span>
+              </button>
+              <button type="button" class="icon-btn" id="open-cart-btn" aria-label="Open cart">
+                ${ICON.bag}
+                <span class="label-desktop">Cart</span>
+                <span class="count-badge" data-cart-badge data-count="0">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="header-nav">
+            <div class="container header-nav-inner">
+              <nav class="nav-list" aria-label="Primary categories">
+                <button type="button" class="nav-categories-btn" id="mega-toggle"
+                  aria-expanded="false" aria-controls="mega-menu">
+                  All categories ${ICON.chevron}
+                </button>
+                ${topCats.map((c) => `
+                  <a href="shop.html?category=${encodeURIComponent(c.slug)}">${esc(c.name)}</a>
+                `).join('')}
+              </nav>
+              <div class="nav-right-links">
+                <a href="shop.html" class="${page === 'shop' ? 'active' : ''}">Shop</a>
+                <a href="ideas.html" class="${page === 'ideas' ? 'active' : ''}">Ideas</a>
+                <a href="blog.html" class="${page === 'blog' ? 'active' : ''}">Journal</a>
+                <a href="about.html" class="${page === 'about' ? 'active' : ''}">About</a>
+                <a href="contact.html" class="${page === 'contact' ? 'active' : ''}">Contact</a>
+              </div>
+            </div>
+            <div class="mega-menu" id="mega-menu">
+              <div class="container mega-grid">
+                ${megaCols.map((col) => `
+                  <div class="mega-col">
+                    ${col.map((c) => `
+                      <h4><a href="shop.html?category=${encodeURIComponent(c.slug)}">${esc(c.name)}</a></h4>
+                      <ul>
+                        ${c.subs.slice(0, 12).map((s) => `
+                          <li><a href="shop.html?category=${encodeURIComponent(c.slug)}&q=${encodeURIComponent(s.split(' ')[0])}">${esc(s)}</a></li>
+                        `).join('')}
+                      </ul>
+                    `).join('')}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+        </header>
+      `;
+    }
+
+    if (footerMount) {
+      footerMount.innerHTML = `
+        <footer class="site-footer">
+          <div class="container">
+            <div class="footer-grid">
+              <div class="footer-brand">
+                <a class="brand" href="index.html">
+                  <span class="brand-mark" style="background:#F6F2EB;color:#141412;">${ICON.brand}</span>
+                  <span class="brand-wordmark">
+                    <strong style="color:#F6F2EB;">KATTA</strong>
+                    <span style="color:rgba(246,242,235,0.65);">Interior</span>
+                  </span>
+                </a>
+                <p>Everything to finish a home, shop or site. Based in ${esc(D.site.location)}.</p>
+                <div class="footer-contact-links">
+                  <a href="${D.site.phoneHref}">${ICON.phone} ${esc(D.site.phoneDisplay)}</a>
+                  <a href="${waUrl('Hi Katta Interiors, I would like to inquire about materials.')}" target="_blank" rel="noopener">
+                    ${ICON.wa.replace('<svg ', '<svg width="16" height="16" style="color:#25D366" ')} Chat on WhatsApp
+                  </a>
+                </div>
+              </div>
+              <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                  ${footerCats.map((c) => `<li><a href="shop.html?category=${encodeURIComponent(c.slug)}">${esc(c.name)}</a></li>`).join('')}
+                  <li><a href="shop.html">All products</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4>Help</h4>
+                <ul>
+                  <li><a href="contact.html#shipping">Shipping</a></li>
+                  <li><a href="contact.html#returns">Returns and refunds</a></li>
+                  <li><a href="contact.html#privacy">Privacy policy</a></li>
+                  <li><a href="contact.html#terms">Terms of service</a></li>
+                  <li><a href="contact.html">Contact</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4>Katta</h4>
+                <ul>
+                  <li><a href="about.html">About</a></li>
+                  <li><a href="ideas.html">Ideas</a></li>
+                  <li><a href="blog.html">Journal &amp; Guides</a></li>
+                  <li><a href="index.html#material-list">Send material list</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <span>${esc(D.site.copyright)}</span>
+              <span>Jaipur, Rajasthan · Free delivery · UPI on Delivery available</span>
+            </div>
+          </div>
+        </footer>
+
+        <a class="wa-float" href="${waUrl('Hi Katta Interiors, I have a question.')}"
+           target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+          ${ICON.wa}
+        </a>
+
+        <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+          <a href="index.html" class="${page === 'home' ? 'active' : ''}">${ICON.home}<span>Home</span></a>
+          <a href="shop.html" class="${page === 'shop' ? 'active' : ''}">${ICON.grid}<span>Shop</span></a>
+          <button type="button" id="mb-wish-btn">${ICON.heart}<span>Wishlist</span><span class="mb-badge" data-wish-badge data-count="0">0</span></button>
+          <button type="button" id="mb-cart-btn">${ICON.bag}<span>Cart</span><span class="mb-badge" data-cart-badge data-count="0">0</span></button>
+          <a href="${waUrl('Hi Katta Interiors, I need help with an order.')}" target="_blank" rel="noopener">
+            ${ICON.wa.replace('<svg ', '<svg width="20" height="20" ')}<span>WhatsApp</span>
+          </a>
+        </nav>
+
+        <div class="backdrop" id="ui-backdrop"></div>
+
+        <aside class="drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+          <div class="drawer-head">
+            <h3>Your cart</h3>
+            <button type="button" class="icon-btn" data-close-ui aria-label="Close cart">${ICON.close}</button>
+          </div>
+          <div class="drawer-body" id="cart-body"></div>
+          <div class="drawer-foot" id="cart-foot"></div>
+        </aside>
+
+        <aside class="drawer" id="wish-drawer" aria-label="Wishlist" aria-hidden="true">
+          <div class="drawer-head">
+            <h3>Saved items</h3>
+            <button type="button" class="icon-btn" data-close-ui aria-label="Close wishlist">${ICON.close}</button>
+          </div>
+          <div class="drawer-body" id="wish-body"></div>
+        </aside>
+
+        <div class="modal" id="quickview-modal" role="dialog" aria-modal="true" aria-hidden="true">
+          <div class="modal-card">
+            <button type="button" class="modal-close" data-close-ui aria-label="Close modal">${ICON.close}</button>
+            <div id="quickview-content"></div>
+          </div>
+        </div>
+
+        <div class="modal" id="article-modal" role="dialog" aria-modal="true" aria-hidden="true">
+          <div class="modal-card">
+            <button type="button" class="modal-close" data-close-ui aria-label="Close article">${ICON.close}</button>
+            <div id="article-content"></div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  /* ---------- Badge Sync ---------- */
+  function updateBadges() {
+    const cartCount = cart.reduce((s, item) => s + item.qty, 0);
+    const wishCount = wishlist.length;
+    document.querySelectorAll('[data-cart-badge]').forEach((el) => {
+      el.textContent = cartCount;
+      el.setAttribute('data-count', cartCount);
+    });
+    document.querySelectorAll('[data-wish-badge]').forEach((el) => {
+      el.textContent = wishCount;
+      el.setAttribute('data-count', wishCount);
+    });
+    document.querySelectorAll('[data-wish-btn]').forEach((btn) => {
+      const id = btn.getAttribute('data-wish-btn');
+      const active = wishlist.includes(id);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- Product Card Builder ---------- */
+  function productCardHTML(p) {
+    const wished = wishlist.includes(p.id);
+    return `
+      <article class="product-card reveal">
+        <div class="product-media" data-qv="${esc(p.id)}">
+          <img src="${esc(p.image)}" alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" width="400" height="400" />
+          ${p.isNew ? '<span class="product-badge">New</span>' : ''}
+          <button type="button" class="product-wish" data-wish-btn="${esc(p.id)}"
+            aria-pressed="${wished ? 'true' : 'false'}"
+            aria-label="Save ${esc(p.name)} to wishlist">
+            ${ICON.heart}
+          </button>
+        </div>
+        <div class="product-body">
+          <span class="product-brand">${esc(p.brand)}</span>
+          <h3 class="product-title" data-qv="${esc(p.id)}">${esc(p.name)}</h3>
+          <div class="product-footer">
+            <div class="product-price-row">
+              <span class="product-price">${p.hasVariants ? 'From ' : ''}${formatINR(p.price)}</span>
+              ${p.hasVariants ? '<span class="product-variant-tag">Multiple options</span>' : ''}
+            </div>
+            <button type="button" class="btn btn-outline btn-sm btn-block" data-add-cart="${esc(p.id)}">
+              Add to cart
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  /* ---------- Cart & Wishlist Mutations ---------- */
+  function popBadges(selector) {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    });
+  }
+
+  function addToCart(id, qty = 1, triggerBtn = null) {
+    const p = findProduct(id);
+    if (!p) return;
+    const found = cart.find((i) => i.id === id);
+    if (found) found.qty += qty;
+    else cart.push({ id, qty });
+    saveCart();
+    renderCart();
+    popBadges('[data-cart-badge]');
+    if (triggerBtn && triggerBtn.matches('button')) {
+      const orig = triggerBtn.dataset.origText || triggerBtn.textContent.trim();
+      triggerBtn.dataset.origText = orig;
+      triggerBtn.textContent = 'Added ✓';
+      triggerBtn.classList.add('btn-added');
+      clearTimeout(triggerBtn._addedTimer);
+      triggerBtn._addedTimer = setTimeout(() => {
+        triggerBtn.textContent = orig;
+        triggerBtn.classList.remove('btn-added');
+      }, 1200);
+    }
+    toast(`Added ${p.name} to cart`);
+  }
+
+  function toggleWish(id, triggerBtn = null) {
+    const p = findProduct(id);
+    if (!p) return;
+    if (wishlist.includes(id)) {
+      wishlist = wishlist.filter((x) => x !== id);
+      toast(`Removed from wishlist`);
+    } else {
+      wishlist.push(id);
+      toast(`Saved ${p.name}`);
+      if (triggerBtn) {
+        triggerBtn.classList.remove('pop');
+        void triggerBtn.offsetWidth;
+        triggerBtn.classList.add('pop');
+      }
+    }
+    saveWish();
+    renderWish();
+    popBadges('[data-wish-badge]');
+  }
+
+  function renderCart() {
+    const body = document.getElementById('cart-body');
+    const foot = document.getElementById('cart-foot');
+    if (!body || !foot) return;
+
+    if (!cart.length) {
+      body.innerHTML = `
+        <div class="drawer-empty">
+          <p>Your cart is empty. Browse materials or send us your carpenter’s list on WhatsApp.</p>
+          <a href="shop.html" class="btn btn-primary btn-sm">Shop all products</a>
+        </div>`;
+      foot.innerHTML = '';
+      return;
+    }
+
+    let total = 0;
+    const lines = [];
+    body.innerHTML = cart.map((item) => {
+      const p = findProduct(item.id);
+      if (!p) return '';
+      const sub = p.price * item.qty;
+      total += sub;
+      lines.push(`• ${item.qty} × ${p.brand} ${p.name} (${formatINR(sub)})`);
+      return `
+        <div class="drawer-item">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" />
+          <div class="drawer-item-meta">
+            <span class="drawer-item-brand">${esc(p.brand)}</span>
+            <h4>${esc(p.name)}</h4>
+            <div class="drawer-item-row">
+              <div class="qty-stepper">
+                <button type="button" data-qty-dec="${esc(p.id)}" aria-label="Decrease quantity">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-qty-inc="${esc(p.id)}" aria-label="Increase quantity">+</button>
+              </div>
+              <strong class="mono">${formatINR(sub)}</strong>
+            </div>
+            <button type="button" class="remove-link" data-cart-del="${esc(p.id)}" style="margin-top:6px;">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const waText = `Hi Katta Interiors, I would like to order these items:\n\n${lines.join('\n')}\n\nEstimated total: ${formatINR(total)} (incl. GST)\nDelivery: Jaipur`;
+    foot.innerHTML = `
+      <div class="drawer-total">
+        <span>Subtotal <small class="muted">(incl. GST)</small></span>
+        <strong>${formatINR(total)}</strong>
+      </div>
+      <p style="font-size:12px;color:var(--ink-muted);">Free delivery on every order. Pay online or via UPI on Delivery.</p>
+      <a class="btn btn-whatsapp btn-block" href="${waUrl(waText)}" target="_blank" rel="noopener">
+        ${ICON.wa.replace('<svg ', '<svg width="16" height="16" ')} Checkout on WhatsApp
+      </a>
+      <button type="button" class="btn btn-outline btn-sm btn-block" id="clear-cart-btn">Clear cart</button>
+    `;
+  }
+
+  function renderWish() {
+    const body = document.getElementById('wish-body');
+    if (!body) return;
+    if (!wishlist.length) {
+      body.innerHTML = `
+        <div class="drawer-empty">
+          <p>Nothing saved yet. Tap the heart icon on any product to compare later.</p>
+          <a href="shop.html" class="btn btn-primary btn-sm">Explore catalog</a>
+        </div>`;
+      return;
+    }
+    body.innerHTML = wishlist.map((id) => {
+      const p = findProduct(id);
+      if (!p) return '';
+      return `
+        <div class="drawer-item">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" />
+          <div class="drawer-item-meta">
+            <span class="drawer-item-brand">${esc(p.brand)}</span>
+            <h4>${esc(p.name)}</h4>
+            <p class="mono" style="font-size:14px;margin-top:4px;">${formatINR(p.price)}</p>
+            <div class="drawer-item-row">
+              <button type="button" class="btn btn-primary btn-sm" data-move-cart="${esc(p.id)}">Move to cart</button>
+              <button type="button" class="remove-link" data-wish-btn="${esc(p.id)}">Remove</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ---------- UI Overlay Management ---------- */
+  function closeAllUI() {
+    document.getElementById('ui-backdrop')?.classList.remove('open');
+    document.querySelectorAll('.drawer, .modal').forEach((el) => {
+      el.classList.remove('open');
+      el.setAttribute('aria-hidden', 'true');
+    });
+    document.getElementById('filter-panel')?.classList.remove('open');
+    document.getElementById('mega-menu')?.classList.remove('open');
+    document.getElementById('mega-toggle')?.setAttribute('aria-expanded', 'false');
+    document.getElementById('search-dropdown')?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function openPanel(id) {
+    closeAllUI();
+    const el = document.getElementById(id);
+    if (!el) return;
+    document.getElementById('ui-backdrop')?.classList.add('open');
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openQuickView(id) {
+    const p = findProduct(id);
+    if (!p) return;
+    const host = document.getElementById('quickview-content');
+    if (!host) return;
+    const wished = wishlist.includes(p.id);
+    host.innerHTML = `
+      <div class="qv-grid">
+        <div class="qv-media">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" />
+        </div>
+        <div class="qv-info">
+          <span class="eyebrow">${esc(p.brand)}</span>
+          <h2 class="display-md">${esc(p.name)}</h2>
+          <p class="qv-price">${p.hasVariants ? 'From ' : ''}${formatINR(p.price)}</p>
+          <p class="muted" style="font-size:13px;">Price includes GST · Free delivery in Jaipur · No minimum order.</p>
+          <dl class="qv-specs">
+            <div><dt>Brand</dt><dd>${esc(p.brand)}</dd></div>
+            <div><dt>Category</dt><dd>${esc(p.categoryLabel)}</dd></div>
+            ${p.subcategory ? `<div><dt>Type</dt><dd>${esc(p.subcategory)}</dd></div>` : ''}
+            <div><dt>Availability</dt><dd>${p.hasVariants ? 'Multiple sizes / finishes' : 'Ready to dispatch'}</dd></div>
+            <div><dt>Payment</dt><dd>Online or UPI on Delivery</dd></div>
+          </dl>
+          <div style="display:grid;gap:10px;margin-top:auto;">
+            <button type="button" class="btn btn-primary btn-block" data-add-cart="${esc(p.id)}">Add to cart</button>
+            <a class="btn btn-whatsapp btn-block" href="${waUrl(`Hi Katta Interiors, please share availability and best price for ${p.brand} ${p.name} (${formatINR(p.price)}).`)}" target="_blank" rel="noopener">
+              ${ICON.wa.replace('<svg ', '<svg width="16" height="16" ')} Ask on WhatsApp
+            </a>
+            <button type="button" class="btn btn-outline btn-sm btn-block" data-wish-btn="${esc(p.id)}" aria-pressed="${wished ? 'true' : 'false'}">
+              ${wished ? 'Saved in wishlist' : 'Save to wishlist'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    openPanel('quickview-modal');
+  }
+
+  function openArticle(id) {
+    const post = D.blogPosts.find((b) => b.id === String(id));
+    if (!post) return;
+    const host = document.getElementById('article-content');
+    if (!host) return;
+    host.innerHTML = `
+      <div class="article-modal-body">
+        <span class="eyebrow">${esc(post.author)} · ${esc(post.date)}</span>
+        <h2 class="display-lg">${esc(post.title)}</h2>
+        <img src="${esc(post.image)}" alt="${esc(post.title)}" />
+        ${post.sections.map((s) => `
+          ${s.heading ? `<h4>${esc(s.heading)}</h4>` : ''}
+          <p>${esc(s.text)}</p>
+        `).join('')}
+        <div style="margin-top:16px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="shop.html" class="btn btn-primary">Explore catalog</a>
+          <a href="${waUrl('Hi Katta Interiors, I read your guide "' + post.title + '" and have a question.')}" target="_blank" rel="noopener" class="btn btn-whatsapp">Ask our team</a>
+        </div>
+      </div>
+    `;
+    openPanel('article-modal');
+  }
+
+  /* ---------- Search Synonyms & Dropdown ---------- */
+  function matchProducts(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const synonyms = {
+      kabja: 'hinge',
+      sunmica: 'laminate',
+      mica: 'laminate',
+      pipe: 'cpvc',
+      valve: 'cpvc',
+      lock: 'lock',
+      glue: 'adhesive',
+      fevicol: 'jivanjor',
+    };
+    const tokens = q.split(/\s+/).map((t) => synonyms[t] || t);
+    return D.products.filter((p) => {
+      const hay = `${p.name} ${p.brand} ${p.categoryLabel} ${p.category} ${p.subcategory}`.toLowerCase();
+      return tokens.every((tok) => hay.includes(tok));
+    });
+  }
+
+  function wireHeaderEvents() {
+    // Scroll shadow & scroll-progress indicator
+    const header = document.getElementById('site-header');
+    const bar = document.getElementById('scroll-progress');
+    let scrollTick = false;
+    const onScroll = () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        header?.classList.toggle('scrolled', y > 12);
+        if (bar) {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = Math.min(1, Math.max(0, y / max));
+          bar.style.transform = `scaleX(${pct.toFixed(4)})`;
+        }
+        scrollTick = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Theme toggle
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#121210' : '#F6F2EB');
+    });
+
+    // Mega menu
+    const megaToggle = document.getElementById('mega-toggle');
+    const megaMenu = document.getElementById('mega-menu');
+    megaToggle?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = megaMenu.classList.toggle('open');
+      megaToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Live search
+    const input = document.getElementById('header-search-input');
+    const dropdown = document.getElementById('search-dropdown');
+    const form = document.getElementById('header-search-form');
+    if (input && dropdown) {
+      input.addEventListener('input', () => {
+        const q = input.value.trim();
+        if (q.length < 2) { dropdown.classList.remove('open'); return; }
+        const hits = matchProducts(q).slice(0, 7);
+        if (!hits.length) {
+          dropdown.innerHTML = `<div class="search-empty">No matches for “${esc(q)}”. <a href="${waUrl('Hi Katta Interiors, do you stock: ' + q)}" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent);">Ask on WhatsApp</a></div>`;
+        } else {
+          dropdown.innerHTML = hits.map((p) => `
+            <div class="search-result-item" data-qv="${esc(p.id)}" role="option">
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" />
+              <div class="search-result-meta">
+                <strong>${esc(p.name)}</strong>
+                <span>${esc(p.brand)} · ${esc(p.categoryLabel)}</span>
+              </div>
+              <span class="search-result-price">${formatINR(p.price)}</span>
+            </div>
+          `).join('') + `<a href="shop.html?q=${encodeURIComponent(q)}" style="display:block;text-align:center;padding:10px;font-size:13px;font-weight:500;color:var(--accent);border-top:1px solid var(--border);margin-top:4px;">View all results for “${esc(q)}” →</a>`;
+        }
+        dropdown.classList.add('open');
+      });
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        if (q) window.location.href = `shop.html?q=${encodeURIComponent(q)}`;
+      });
+    }
+
+    // Drawer openers
+    document.getElementById('open-cart-btn')?.addEventListener('click', () => { renderCart(); openPanel('cart-drawer'); });
+    document.getElementById('mb-cart-btn')?.addEventListener('click', () => { renderCart(); openPanel('cart-drawer'); });
+    document.getElementById('open-wish-btn')?.addEventListener('click', () => { renderWish(); openPanel('wish-drawer'); });
+    document.getElementById('mb-wish-btn')?.addEventListener('click', () => { renderWish(); openPanel('wish-drawer'); });
+
+    // Delegated clicks
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t.closest('[data-close-ui]') || t.id === 'ui-backdrop') { closeAllUI(); return; }
+      const addBtn = t.closest('[data-add-cart]');
+      if (addBtn) { e.stopPropagation(); addToCart(addBtn.dataset.addCart, 1, addBtn); return; }
+      const wishBtn = t.closest('[data-wish-btn]');
+      if (wishBtn) { e.stopPropagation(); toggleWish(wishBtn.dataset.wishBtn, wishBtn); return; }
+      const moveBtn = t.closest('[data-move-cart]');
+      if (moveBtn) {
+        const id = moveBtn.dataset.moveCart;
+        addToCart(id);
+        wishlist = wishlist.filter((x) => x !== id);
+        saveWish();
+        renderWish();
+        return;
+      }
+      const inc = t.closest('[data-qty-inc]');
+      if (inc) {
+        const row = cart.find((i) => i.id === inc.dataset.qtyInc);
+        if (row) { row.qty += 1; saveCart(); renderCart(); }
+        return;
+      }
+      const dec = t.closest('[data-qty-dec]');
+      if (dec) {
+        const row = cart.find((i) => i.id === dec.dataset.qtyDec);
+        if (row) {
+          row.qty -= 1;
+          if (row.qty <= 0) cart = cart.filter((i) => i.id !== dec.dataset.qtyDec);
+          saveCart(); renderCart();
+        }
+        return;
+      }
+      const del = t.closest('[data-cart-del]');
+      if (del) {
+        cart = cart.filter((i) => i.id !== del.dataset.cartDel);
+        saveCart(); renderCart(); return;
+      }
+      if (t.closest('#clear-cart-btn')) {
+        cart = []; saveCart(); renderCart(); toast('Cart cleared'); return;
+      }
+      const qv = t.closest('[data-qv]');
+      if (qv) { openQuickView(qv.dataset.qv); return; }
+      const blog = t.closest('[data-open-article]');
+      if (blog) { openArticle(blog.dataset.openArticle); return; }
+
+      // Close dropdowns on outside click
+      if (!t.closest('.header-search')) dropdown?.classList.remove('open');
+      if (!t.closest('.mega-menu') && !t.closest('#mega-toggle')) {
+        megaMenu?.classList.remove('open');
+        megaToggle?.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllUI();
+    });
+  }
+
+  /* ---------- Page Initializers ---------- */
+  function initBrandsGrid(mountId) {
+    const el = document.getElementById(mountId);
+    if (!el) return;
+    el.innerHTML = D.brands.map((b) => `
+      <a class="brand-chip" href="shop.html?brand=${encodeURIComponent(b.slug)}" title="Browse ${esc(b.name)}">
+        ${b.logo
+          ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" />`
+          : `<span class="brand-chip-text">${esc(b.name)}</span>`}
+      </a>
+    `).join('');
+  }
+
+  function initHome() {
+    // Hero 9-tile mosaic
+    const mosaic = document.getElementById('hero-mosaic');
+    if (mosaic) {
+      mosaic.innerHTML = D.heroTiles.map((t) => `
+        <a class="mosaic-tile" href="shop.html?category=${encodeURIComponent(t.category)}">
+          <img src="${esc(t.image)}" alt="${esc(t.label)}" />
+          <span>${esc(t.label)}</span>
+        </a>
+      `).join('');
+    }
+
+    initBrandsGrid('home-brands-grid');
+
+    // Categories
+    const catsEl = document.getElementById('home-categories-grid');
+    if (catsEl) {
+      catsEl.innerHTML = D.categories.map((c) => `
+        <a class="cat-card reveal" href="shop.html?category=${encodeURIComponent(c.slug)}">
+          <div class="cat-visual"><img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" /></div>
+          <h3>${esc(c.name)}</h3>
+          <p>${esc(c.desc)}</p>
+        </a>
+      `).join('') + `
+        <a class="cat-card cat-card-all reveal" href="shop.html">
+          <span class="cat-all-icon">${ICON.arrow}</span>
+          <h3>All products</h3>
+          <p>Browse ${D.products.length}+ materials across 14 brands</p>
+        </a>
+      `;
+    }
+
+    // Just arrived — curated diverse picks
+    const arrEl = document.getElementById('home-arrivals-grid');
+    if (arrEl) {
+      const picks = [];
+      const seenCat = new Set();
+      for (const p of D.products) {
+        if (picks.length >= 8) break;
+        if (!seenCat.has(p.category)) { seenCat.add(p.category); picks.push(p); }
+      }
+      arrEl.innerHTML = picks.map(productCardHTML).join('');
+    }
+
+    // Interactive laminate lookbook with smooth crossfade
+    const swPreviewWrap = document.querySelector('.lookbook-preview');
+    const swPreviewImg = document.getElementById('swatch-preview-img');
+    const swPreviewTitle = document.getElementById('swatch-preview-title');
+    const swPreviewMeta = document.getElementById('swatch-preview-meta');
+    const swGrid = document.getElementById('swatch-grid');
+    if (swGrid && swPreviewImg) {
+      let swTimer;
+      const setSwatch = (idx) => {
+        const s = D.laminateSwatches[idx];
+        swGrid.querySelectorAll('.swatch-btn').forEach((btn, i) => {
+          btn.classList.toggle('active', i === idx);
+        });
+        swPreviewWrap?.classList.add('switching');
+        clearTimeout(swTimer);
+        swTimer = setTimeout(() => {
+          swPreviewImg.src = s.image;
+          swPreviewImg.alt = `${s.name} — ${s.code}`;
+          swPreviewTitle.textContent = s.name;
+          swPreviewMeta.textContent = `${s.code} · ${s.finish}`;
+          swPreviewWrap?.classList.remove('switching');
+        }, 160);
+      };
+      swGrid.innerHTML = D.laminateSwatches.map((s, i) => `
+        <button type="button" class="swatch-btn ${i === 0 ? 'active' : ''}" data-sw-idx="${i}">
+          <img src="${esc(s.image)}" alt="${esc(s.name)}" loading="lazy" />
+          <span>${esc(s.name)}</span>
+        </button>
+      `).join('');
+      swGrid.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-sw-idx]');
+        if (b) setSwatch(Number(b.dataset.swIdx));
+      });
+    }
+
+    // Hero stat subtle count-up for brand count ("14")
+    const firstStat = document.querySelector('.hero-stats dt');
+    if (firstStat && /^\d+$/.test(firstStat.textContent.trim())) {
+      const target = Number(firstStat.textContent.trim());
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced && target > 1) {
+        let cur = 0;
+        const stepMs = 45;
+        const tick = () => {
+          cur += 1;
+          firstStat.textContent = String(cur);
+          if (cur < target) setTimeout(tick, stepMs);
+        };
+        setTimeout(tick, 280);
+      }
+    }
+
+    // Ideas preview (3 curated cards)
+    const ideasEl = document.getElementById('home-ideas-grid');
+    if (ideasEl) {
+      const picks = [D.ideas[0], D.ideas[5], D.ideas[6]];
+      ideasEl.innerHTML = picks.map((item) => `
+        <a class="idea-card reveal" href="shop.html?category=${encodeURIComponent(item.category)}">
+          <div class="idea-media"><img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" /></div>
+          <div class="idea-body">
+            <span class="idea-room">${esc(item.room)}</span>
+            <h3>${esc(item.title)}</h3>
+            <div class="idea-product">
+              <span>${esc(item.product)}</span>
+              <strong>${esc(item.price)}</strong>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // Material list WhatsApp quote form
+    const quoteForm = document.getElementById('material-quote-form');
+    const quoteInput = document.getElementById('material-list-input');
+    document.querySelectorAll('[data-example-list]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        if (quoteInput) quoteInput.value = chip.dataset.exampleList;
+        quoteInput?.focus();
+      });
+    });
+    quoteForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const list = quoteInput?.value.trim();
+      const msg = list
+        ? `Hi Katta Interiors, I would like a quote for this material list:\n\n${list}`
+        : `Hi Katta Interiors, I would like a quote for my interior material list.`;
+      window.open(waUrl(msg), '_blank', 'noopener');
+    });
+
+    // Trust icons
+    document.querySelectorAll('[data-icon]').forEach((el) => {
+      if (ICON[el.dataset.icon]) el.innerHTML = ICON[el.dataset.icon];
+    });
+
+    // Journal preview
+    const blogEl = document.getElementById('home-blog-grid');
+    if (blogEl) {
+      blogEl.innerHTML = D.blogPosts.map((post) => `
+        <button type="button" class="blog-card reveal" data-open-article="${esc(post.id)}">
+          <div class="blog-media"><img src="${esc(post.image)}" alt="${esc(post.title)}" loading="lazy" /></div>
+          <div class="blog-body">
+            <span class="blog-meta">${esc(post.date)} · ${esc(post.readTime)}</span>
+            <h3>${esc(post.title)}</h3>
+            <p>${esc(post.excerpt)}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+  }
+
+  function initShop() {
+    const params = new URLSearchParams(window.location.search);
+    let state = {
+      category: params.get('category') || 'all',
+      brands: params.get('brand') ? [params.get('brand')] : [],
+      q: params.get('q') || '',
+      sort: 'featured',
+      onlyNew: false,
+    };
+
+    const grid = document.getElementById('shop-grid');
+    const countEl = document.getElementById('shop-count');
+    const chipsEl = document.getElementById('active-chips');
+    const catList = document.getElementById('filter-cats');
+    const brandList = document.getElementById('filter-brands');
+    const sortSel = document.getElementById('shop-sort');
+    const newCheck = document.getElementById('filter-new');
+    const searchInput = document.getElementById('header-search-input');
+    if (searchInput && state.q) searchInput.value = state.q;
+
+    const countsByCat = {};
+    D.products.forEach((p) => { countsByCat[p.category] = (countsByCat[p.category] || 0) + 1; });
+
+    function renderFilters() {
+      catList.innerHTML = `
+        <button type="button" class="filter-cat-btn ${state.category === 'all' ? 'active' : ''}" data-cat="all">
+          All products <span>${D.products.length}</span>
+        </button>
+        ${D.categories.map((c) => `
+          <button type="button" class="filter-cat-btn ${state.category === c.slug ? 'active' : ''}" data-cat="${esc(c.slug)}">
+            ${esc(c.name)} <span>${countsByCat[c.slug] || 0}</span>
+          </button>
+        `).join('')}
+      `;
+
+      const availableBrands = [...new Set(D.products.map((p) => p.brandSlug))];
+      brandList.innerHTML = D.brands
+        .filter((b) => availableBrands.includes(b.slug))
+        .map((b) => `
+          <label class="filter-check">
+            <input type="checkbox" value="${esc(b.slug)}" ${state.brands.includes(b.slug) ? 'checked' : ''} />
+            <span>${esc(b.name)}</span>
+          </label>
+        `).join('');
+    }
+
+    function applyAndRender() {
+      let list = D.products.slice();
+      if (state.category !== 'all') list = list.filter((p) => p.category === state.category);
+      if (state.brands.length) list = list.filter((p) => state.brands.includes(p.brandSlug));
+      if (state.onlyNew) list = list.filter((p) => p.isNew);
+      if (state.q) {
+        const hits = new Set(matchProducts(state.q).map((x) => x.id));
+        list = list.filter((p) => hits.has(p.id));
+      }
+
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+
+      countEl.innerHTML = `Showing <strong>${list.length}</strong> product${list.length === 1 ? '' : 's'}`;
+
+      const chips = [];
+      if (state.category !== 'all') {
+        const c = D.categories.find((x) => x.slug === state.category);
+        chips.push(`<span class="active-chip">${esc(c?.name || state.category)} <button type="button" data-clear-cat aria-label="Remove category">×</button></span>`);
+      }
+      state.brands.forEach((bs) => {
+        const b = D.brands.find((x) => x.slug === bs);
+        chips.push(`<span class="active-chip">${esc(b?.name || bs)} <button type="button" data-clear-brand="${esc(bs)}" aria-label="Remove brand">×</button></span>`);
+      });
+      if (state.q) {
+        chips.push(`<span class="active-chip">“${esc(state.q)}” <button type="button" data-clear-q aria-label="Clear search">×</button></span>`);
+      }
+      chipsEl.innerHTML = chips.join('');
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:56px 20px;border:1px dashed var(--border-strong);border-radius:var(--radius-md);">
+            <h3 class="display-md" style="margin-bottom:8px;">No matching products found</h3>
+            <p class="muted" style="margin-bottom:18px;">Try clearing a filter, or ask us on WhatsApp — we stock hundreds more SKUs in Jaipur.</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="reset-filters-empty">Reset filters</button>
+              <a class="btn btn-whatsapp btn-sm" href="${waUrl('Hi Katta Interiors, I am looking for: ' + (state.q || state.category))}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            </div>
+          </div>`;
+      } else {
+        grid.innerHTML = list.map(productCardHTML).join('');
+        observeReveals();
+      }
+    }
+
+    renderFilters();
+    applyAndRender();
+
+    catList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderFilters();
+      applyAndRender();
+      document.getElementById('filter-panel')?.classList.remove('open');
+      document.getElementById('ui-backdrop')?.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+    brandList.addEventListener('change', () => {
+      state.brands = [...brandList.querySelectorAll('input:checked')].map((i) => i.value);
+      applyAndRender();
+    });
+    sortSel?.addEventListener('change', () => { state.sort = sortSel.value; applyAndRender(); });
+    newCheck?.addEventListener('change', () => { state.onlyNew = newCheck.checked; applyAndRender(); });
+    document.getElementById('clear-all-filters')?.addEventListener('click', () => {
+      state = { category: 'all', brands: [], q: '', sort: 'featured', onlyNew: false };
+      if (newCheck) newCheck.checked = false;
+      if (sortSel) sortSel.value = 'featured';
+      if (searchInput) searchInput.value = '';
+      renderFilters(); applyAndRender();
+    });
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-clear-cat]')) { state.category = 'all'; renderFilters(); applyAndRender(); }
+      const cb = e.target.closest('[data-clear-brand]');
+      if (cb) { state.brands = state.brands.filter((x) => x !== cb.dataset.clearBrand); renderFilters(); applyAndRender(); }
+      if (e.target.closest('[data-clear-q]')) { state.q = ''; if (searchInput) searchInput.value = ''; applyAndRender(); }
+      if (e.target.closest('#reset-filters-empty')) {
+        state = { category: 'all', brands: [], q: '', sort: 'featured', onlyNew: false };
+        if (newCheck) newCheck.checked = false;
+        renderFilters(); applyAndRender();
+      }
+      if (e.target.closest('#mobile-filter-open')) {
+        document.getElementById('filter-panel')?.classList.add('open');
+        document.getElementById('ui-backdrop')?.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  }
+
+  function initIdeas() {
+    const mount = document.getElementById('ideas-rooms-mount');
+    if (!mount) return;
+    const rooms = [...new Set(D.ideas.map((i) => i.room))];
+    mount.innerHTML = rooms.map((roomName) => {
+      const items = D.ideas.filter((i) => i.room === roomName);
+      return `
+        <section class="section ${rooms.indexOf(roomName) % 2 === 1 ? 'section-alt' : ''}">
+          <div class="container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <span class="eyebrow">Room Guide</span>
+                <h2 class="display-lg">${esc(roomName)}</h2>
+                <p>${esc(items[0].roomNote)}</p>
+              </div>
+              <a class="link-arrow" href="shop.html?category=${encodeURIComponent(items[0].category)}">Shop this range →</a>
+            </div>
+            <div class="ideas-grid">
+              ${items.map((item) => `
+                <a class="idea-card reveal" href="shop.html?category=${encodeURIComponent(item.category)}">
+                  <div class="idea-media"><img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" /></div>
+                  <div class="idea-body">
+                    <span class="idea-room">${esc(item.room)}</span>
+                    <h3>${esc(item.title)}</h3>
+                    <div class="idea-product">
+                      <span>${esc(item.product)}</span>
+                      <strong>${esc(item.price)}</strong>
+                    </div>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }).join('');
+  }
+
+  function initBlog() {
+    const mount = document.getElementById('blog-list-mount');
+    if (!mount) return;
+    mount.innerHTML = D.blogPosts.map((post) => `
+      <button type="button" class="blog-card reveal" data-open-article="${esc(post.id)}">
+        <div class="blog-media"><img src="${esc(post.image)}" alt="${esc(post.title)}" loading="lazy" /></div>
+        <div class="blog-body">
+          <span class="blog-meta">${esc(post.date)} · ${esc(post.author)}</span>
+          <h3>${esc(post.title)}</h3>
+          <p>${esc(post.excerpt)}</p>
+          <span class="link-arrow" style="margin-top:8px;">Read guide →</span>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  function initAbout() {
+    initBrandsGrid('about-brands-grid');
+    document.querySelectorAll('[data-icon]').forEach((el) => {
+      if (ICON[el.dataset.icon]) el.innerHTML = ICON[el.dataset.icon];
+    });
+  }
+
+  function initContact() {
+    document.querySelectorAll('[data-icon]').forEach((el) => {
+      if (ICON[el.dataset.icon]) el.innerHTML = ICON[el.dataset.icon];
+    });
+    const form = document.getElementById('contact-wa-form');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const email = form.email.value.trim();
+      const need = form.need.value.trim();
+      const parts = [
+        'Hi Katta Interiors, I am reaching out from your website.',
+        name ? `Name: ${name}` : '',
+        phone ? `Mobile: ${phone}` : '',
+        email ? `Email: ${email}` : '',
+        need ? `\nRequirement:\n${need}` : '',
+      ].filter(Boolean).join('\n');
+      window.open(waUrl(parts), '_blank', 'noopener');
+    });
+  }
+
+  /* ---------- Reveal Observer with Stagger & Safety Fallback ---------- */
+  function observeReveals() {
+    document.documentElement.classList.add('js-anim');
+    const items = [...document.querySelectorAll('.reveal:not(.visible)')];
+    if (!items.length) return;
+
+    // Assign subtle per-grid stagger delays
+    const parentCounts = new WeakMap();
+    items.forEach((el) => {
+      const parent = el.parentElement;
+      if (parent) {
+        const idx = parentCounts.get(parent) || 0;
+        parentCounts.set(parent, idx + 1);
+        el.style.setProperty('--stagger', `${Math.min(idx * 45, 270)}ms`);
+      }
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('visible'));
+      return;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.04, rootMargin: '0px 0px -12px 0px' });
+
+    items.forEach((el) => io.observe(el));
+
+    // Safety net: reveal anything already inside or above the viewport, then auto-detach
+    const sweepVisible = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      let remaining = 0;
+      items.forEach((el) => {
+        if (el.classList.contains('visible')) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh + 60) {
+          el.classList.add('visible');
+          io.unobserve(el);
+        } else {
+          remaining += 1;
+        }
+      });
+      if (remaining === 0) window.removeEventListener('scroll', sweepVisible);
+    };
+    requestAnimationFrame(sweepVisible);
+    setTimeout(sweepVisible, 600);
+    window.addEventListener('scroll', sweepVisible, { passive: true });
+  }
+
+  /* ---------- Boot ---------- */
+  renderShell();
+  wireHeaderEvents();
+  updateBadges();
+
+  const page = getPage();
+  if (page === 'home') initHome();
+  else if (page === 'shop') initShop();
+  else if (page === 'ideas') initIdeas();
+  else if (page === 'blog') initBlog();
+  else if (page === 'about') initAbout();
+  else if (page === 'contact') initContact();
+
+  observeReveals();
+})();

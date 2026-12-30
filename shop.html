@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F2EB" />
+  <meta name="description" content="Shop switches, laminates, lighting, fans, louvers, furniture fittings, CPVC pipes, adhesives, and digital locks in Jaipur." />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <title>Shop All Materials — Katta Interiors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/theme-init.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="shop">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Catalog</span>
+        <h1 class="display-lg">Shop all materials</h1>
+        <p>Filter by department or brand. Every price includes GST and qualifies for free Jaipur delivery.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:36px;">
+      <div class="container shop-layout">
+        <aside class="filter-panel" id="filter-panel" aria-label="Product filters">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:15px;">Filters</strong>
+            <button type="button" class="remove-link" id="clear-all-filters">Reset all</button>
+          </div>
+
+          <div class="filter-group">
+            <h4>Department</h4>
+            <div class="filter-list" id="filter-cats"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Brand</h4>
+            <div class="filter-list" id="filter-brands"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Availability</h4>
+            <label class="filter-check">
+              <input type="checkbox" id="filter-new" />
+              <span>New arrivals only</span>
+            </label>
+          </div>
+        </aside>
+
+        <div>
+          <div class="shop-toolbar">
+            <p class="shop-count" id="shop-count">Loading catalog…</p>
+            <div class="shop-controls">
+              <button type="button" class="btn btn-outline btn-sm mobile-filter-btn" id="mobile-filter-open">
+                Filters
+              </button>
+              <label for="shop-sort" class="sr-only">Sort products</label>
+              <select id="shop-sort" class="select-control">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to high</option>
+                <option value="price-desc">Price: High to low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="active-chips" id="active-chips"></div>
+          <div class="products-grid" id="shop-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+</body>
+</html>
