@@ -85,7 +85,7 @@ window.KATTA_DATA = {
     {
       "slug": "switches-and-accessories",
       "name": "Switches & Accessories",
-      "desc": "Switches, sockets, plates and MCBs",
+      "desc": "Switches, sockets, plates, and MCBs",
       "image": "images/categories/switch.webp",
       "subs": [
         "Switches",
@@ -97,18 +97,18 @@ window.KATTA_DATA = {
     {
       "slug": "sunmica",
       "name": "Laminates & Sunmica",
-      "desc": "Wood, stone and plain, plus door skins",
+      "desc": "Wood, stone, and plain finishes, plus door skins",
       "image": "images/categories/laminates.webp",
       "subs": [
-        "0.8mm",
-        "Doorskin",
-        "1.3mm"
+        "0.8 mm",
+        "Door Skin",
+        "1.3 mm"
       ]
     },
     {
       "slug": "lighting",
       "name": "Lighting",
-      "desc": "Panels, strips, bulbs and outdoor lights",
+      "desc": "Panels, strips, bulbs, and outdoor lights",
       "image": "images/categories/lamp-lantern.webp",
       "subs": [
         "Home Art Light",
@@ -128,7 +128,7 @@ window.KATTA_DATA = {
     {
       "slug": "fans",
       "name": "Fans",
-      "desc": "Ceiling, wall, exhaust and table",
+      "desc": "Ceiling, wall, exhaust, and table fans",
       "image": "images/categories/fan-ceiling.webp",
       "subs": [
         "Ceiling Fans",
@@ -141,7 +141,7 @@ window.KATTA_DATA = {
     {
       "slug": "louvers-panels",
       "name": "Louvers & Panels",
-      "desc": "Charcoal, pastel and flexible",
+      "desc": "Charcoal, pastel, and flexible panels",
       "image": "images/categories/louvers.webp",
       "subs": [
         "Pastel Louvers",
@@ -151,8 +151,8 @@ window.KATTA_DATA = {
     },
     {
       "slug": "furniture-fitting",
-      "name": "Furniture Fitting",
-      "desc": "Hinges, drawer slides and lift-ups",
+      "name": "Furniture Fittings",
+      "desc": "Hinges, drawer slides, and lift-ups",
       "image": "images/categories/hinge.webp",
       "subs": [
         "Hinges",
@@ -166,7 +166,7 @@ window.KATTA_DATA = {
     {
       "slug": "apollo-cpvc-fittings-pipes",
       "name": "CPVC & UPVC Fittings",
-      "desc": "Pipes, elbows, valves and couplers",
+      "desc": "Pipes, elbows, valves, and couplers",
       "image": "images/categories/valve.webp",
       "subs": [
         "CPVC Pipes",
@@ -187,7 +187,7 @@ window.KATTA_DATA = {
     {
       "slug": "jivanjor-adhesives",
       "name": "Adhesives",
-      "desc": "For wood, laminate and PVC",
+      "desc": "For wood, laminate, and PVC",
       "image": "images/categories/buckets.webp",
       "subs": [
         "Wood & Laminate",
@@ -206,8 +206,8 @@ window.KATTA_DATA = {
     },
     {
       "slug": "digital-push-pull-lock",
-      "name": "Digital Push Pull Lock",
-      "desc": "Push to go in, pull to come out",
+      "name": "Digital Push-Pull Locks",
+      "desc": "Push to enter, pull to exit",
       "image": "images/categories/lock-pull.webp",
       "subs": [
         "Push-Pull Smart Locks"
@@ -216,7 +216,7 @@ window.KATTA_DATA = {
     {
       "slug": "kitchen-hardware",
       "name": "Kitchen Hardware",
-      "desc": "Pantry, corner and waste units",
+      "desc": "Pantry, corner, and waste units",
       "image": "images/categories/carousel.webp",
       "subs": [
         "Rolling Shutter",
@@ -283,7 +283,7 @@ window.KATTA_DATA = {
   "laminateSwatches": [
     {
       "name": "Walnut",
-      "code": "1659 SF Mochoa",
+      "code": "1659 SF Mocha",
       "finish": "Suede Woodgrain",
       "image": "images/sheets/walnut.webp"
     },
@@ -322,7 +322,7 @@ window.KATTA_DATA = {
     {
       "room": "At the door",
       "roomSlug": "door",
-      "roomNote": "Open with a fingerprint, a code or a card. Check your door’s thickness before you order.",
+      "roomNote": "Open with a fingerprint, a code, or a card. Check your door’s thickness before you order.",
       "title": "A push-pull lock on dark walnut",
       "product": "Ebco Imperia Digital Lock IM01",
       "price": "₹37,929",
@@ -332,7 +332,7 @@ window.KATTA_DATA = {
     {
       "room": "At the door",
       "roomSlug": "door",
-      "roomNote": "Open with a fingerprint, a code or a card. Check your door’s thickness before you order.",
+      "roomNote": "Open with a fingerprint, a code, or a card. Check your door’s thickness before you order.",
       "title": "A slim lock on a solid wood door",
       "product": "Dorset AERO+ DG 905 Rim Digital Lock",
       "price": "From ₹16,300",
@@ -342,7 +342,7 @@ window.KATTA_DATA = {
     {
       "room": "At the door",
       "roomSlug": "door",
-      "roomNote": "Open with a fingerprint, a code or a card. Check your door’s thickness before you order.",
+      "roomNote": "Open with a fingerprint, a code, or a card. Check your door’s thickness before you order.",
       "title": "A lever lock on a glazed door",
       "product": "Ebco Sync-Pro Digital Lock SP02",
       "price": "₹23,430",
@@ -394,7 +394,7 @@ window.KATTA_DATA = {
       "roomSlug": "kitchen",
       "roomNote": "The fittings you use every day are the ones worth choosing carefully.",
       "title": "Drawers that close softly",
-      "product": "Ebco Premium Sleek Telescopic Slide 35kg",
+      "product": "Ebco Premium Sleek Telescopic Slide 35 kg",
       "price": "From ₹894",
       "category": "furniture-fitting",
       "image": "images/ideas/soft-close-drawer.webp"
@@ -455,7 +455,7 @@ window.KATTA_DATA = {
           "text": "Sunmica laminates continue to dominate interior design with innovative textures and sustainable materials. Here is what architects and designers are loving."
         },
         {
-          "heading": "Matte Finishes Take Center Stage",
+          "heading": "Matte Finishes Take Centre Stage",
           "text": "Goodbye gloss, hello matte! The subtle elegance of matte Sunmica is perfect for modern minimalist spaces. Brands like Rockstar offer durable options that resist fingerprints and maintain their look over time."
         },
         {
@@ -487,7 +487,7 @@ window.KATTA_DATA = {
         },
         {
           "heading": "Louvers for Light Control",
-          "text": "Aluminum or wooden louvers are perfect for windows and partitions. They offer privacy while allowing natural light to filter through."
+          "text": "Aluminium or wooden louvers are perfect for windows and partitions. They offer privacy while allowing natural light to filter through."
         },
         {
           "heading": "Sheets for Versatility",
@@ -521,7 +521,7 @@ window.KATTA_DATA = {
           "text": "Choosing high-quality, durable materials like premium Sunmica means less frequent replacements. A product that lasts 20 years is inherently more sustainable than one that needs replacing every 5 years."
         },
         {
-          "heading": "Smart Paneling",
+          "heading": "Smart Panelling",
           "text": "Modern wall panels not only look great but can also provide excellent insulation, reducing the energy needed to heat or cool your home."
         }
       ]
@@ -600,7 +600,7 @@ window.KATTA_DATA = {
     },
     {
       "id": "2145b9b3-9f0a-44c3-8c48-32a5e04b8a5f",
-      "name": "Adiva 25 A SP 'C' MINI MCB Black",
+      "name": "Adiva 25 A SP ‘C’ Mini MCB Black",
       "brand": "Havells",
       "brandSlug": "havells",
       "category": "switches-and-accessories",
@@ -852,7 +852,7 @@ window.KATTA_DATA = {
     },
     {
       "id": "07ce3189-36eb-43f1-950c-ec43c443d085",
-      "name": "Ventil Air Hush Plastic Domestic Exhaust Fan",
+      "name": "Ventilair Hush Plastic Domestic Exhaust Fan",
       "brand": "Havells",
       "brandSlug": "havells",
       "category": "fans",
@@ -866,7 +866,7 @@ window.KATTA_DATA = {
     },
     {
       "id": "0c2e34d0-ec28-4b71-9167-aa8dffdd9224",
-      "name": "Windstorm Oxy Gry Pedestal Fan",
+      "name": "Windstorm Oxy Grey Pedestal Fan",
       "brand": "Havells",
       "brandSlug": "havells",
       "category": "fans",
@@ -922,7 +922,7 @@ window.KATTA_DATA = {
     },
     {
       "id": "301fe2b6-f09f-473a-a2b6-f93cc49659b2",
-      "name": "I cool Personal Fan",
+      "name": "iCool Personal Fan",
       "brand": "Havells",
       "brandSlug": "havells",
       "category": "fans",
@@ -1038,7 +1038,7 @@ window.KATTA_DATA = {
       "brand": "Sleek by Asian Paints",
       "brandSlug": "sleek",
       "category": "furniture-fitting",
-      "categoryLabel": "Furniture Fitting",
+      "categoryLabel": "Furniture Fittings",
       "price": 125,
       "isNew": true,
       "hasVariants": false,
@@ -1052,7 +1052,7 @@ window.KATTA_DATA = {
       "brand": "Sleek by Asian Paints",
       "brandSlug": "sleek",
       "category": "furniture-fitting",
-      "categoryLabel": "Furniture Fitting",
+      "categoryLabel": "Furniture Fittings",
       "price": 2155,
       "isNew": true,
       "hasVariants": true,
@@ -1066,7 +1066,7 @@ window.KATTA_DATA = {
       "brand": "Kedium",
       "brandSlug": "kedium",
       "category": "furniture-fitting",
-      "categoryLabel": "Furniture Fitting",
+      "categoryLabel": "Furniture Fittings",
       "price": 185,
       "isNew": true,
       "hasVariants": true,
@@ -1080,7 +1080,7 @@ window.KATTA_DATA = {
       "brand": "Kedium",
       "brandSlug": "kedium",
       "category": "furniture-fitting",
-      "categoryLabel": "Furniture Fitting",
+      "categoryLabel": "Furniture Fittings",
       "price": 240,
       "isNew": true,
       "hasVariants": true,
@@ -1094,7 +1094,7 @@ window.KATTA_DATA = {
       "brand": "Kedium",
       "brandSlug": "kedium",
       "category": "furniture-fitting",
-      "categoryLabel": "Furniture Fitting",
+      "categoryLabel": "Furniture Fittings",
       "price": 1310,
       "isNew": true,
       "hasVariants": true,
@@ -1108,7 +1108,7 @@ window.KATTA_DATA = {
       "brand": "Hafele",
       "brandSlug": "hafele",
       "category": "furniture-fitting",
-      "categoryLabel": "Furniture Fitting",
+      "categoryLabel": "Furniture Fittings",
       "price": 2842,
       "isNew": true,
       "hasVariants": true,
@@ -1118,11 +1118,11 @@ window.KATTA_DATA = {
     },
     {
       "id": "70f1d8d4-b213-4fb4-87bb-afa1d15ffadf",
-      "name": "Telescopic Channel 35 Kg",
+      "name": "Telescopic Channel 35 kg",
       "brand": "Hafele",
       "brandSlug": "hafele",
       "category": "furniture-fitting",
-      "categoryLabel": "Furniture Fitting",
+      "categoryLabel": "Furniture Fittings",
       "price": 225,
       "isNew": true,
       "hasVariants": true,
@@ -1136,7 +1136,7 @@ window.KATTA_DATA = {
       "brand": "Kedium",
       "brandSlug": "kedium",
       "category": "furniture-fitting",
-      "categoryLabel": "Furniture Fitting",
+      "categoryLabel": "Furniture Fittings",
       "price": 120,
       "isNew": true,
       "hasVariants": true,
@@ -1146,7 +1146,7 @@ window.KATTA_DATA = {
     },
     {
       "id": "535e3b20-cfe2-42d5-b24a-ff40040cc04a",
-      "name": "NRV (NON RETURNABLE VALVE)",
+      "name": "NRV (Non-Return Valve)",
       "brand": "Apollo",
       "brandSlug": "apollo",
       "category": "apollo-cpvc-fittings-pipes",
@@ -1174,7 +1174,7 @@ window.KATTA_DATA = {
     },
     {
       "id": "0159575b-8525-4887-bae4-a8d15d1e2fb8",
-      "name": "uPVC Pipe SCH-80 Threaded",
+      "name": "uPVC Pipe SCH 80 Threaded",
       "brand": "Apollo",
       "brandSlug": "apollo",
       "category": "apollo-cpvc-fittings-pipes",
@@ -1272,7 +1272,7 @@ window.KATTA_DATA = {
     },
     {
       "id": "4016ba7f-f0d2-4d10-afae-cb15bf0c660c",
-      "name": "ZEST DG-202 Mortise Digital Door Lock",
+      "name": "ZEST DG 202 Mortise Digital Door Lock",
       "brand": "Dorset",
       "brandSlug": "dorset",
       "category": "digital-lock",
@@ -1412,7 +1412,7 @@ window.KATTA_DATA = {
     },
     {
       "id": "a43d928a-f979-4a3a-8901-06a4677ba33f",
-      "name": "313 20kg",
+      "name": "313 (20 kg)",
       "brand": "MYK Laticrete",
       "brandSlug": "myk-laticrete",
       "category": "tiling",
@@ -1426,7 +1426,7 @@ window.KATTA_DATA = {
     },
     {
       "id": "d30ce483-e3cf-4707-8fb2-25fdfa7c816d",
-      "name": "335 Super Flex 20kg",
+      "name": "335 Super Flex (20 kg)",
       "brand": "MYK Laticrete",
       "brandSlug": "myk-laticrete",
       "category": "tiling",
@@ -1440,7 +1440,7 @@ window.KATTA_DATA = {
     },
     {
       "id": "61758efb-d8f0-402a-a0d4-076f574ca2ad",
-      "name": "325 High Flex 20kg",
+      "name": "325 High Flex (20 kg)",
       "brand": "MYK Laticrete",
       "brandSlug": "myk-laticrete",
       "category": "tiling",
@@ -1458,7 +1458,7 @@ window.KATTA_DATA = {
       "brand": "Dorset",
       "brandSlug": "dorset",
       "category": "digital-push-pull-lock",
-      "categoryLabel": "Digital Push Pull Lock",
+      "categoryLabel": "Digital Push-Pull Locks",
       "price": 16400,
       "isNew": true,
       "hasVariants": true,
@@ -1472,7 +1472,7 @@ window.KATTA_DATA = {
       "brand": "Dorset",
       "brandSlug": "dorset",
       "category": "digital-push-pull-lock",
-      "categoryLabel": "Digital Push Pull Lock",
+      "categoryLabel": "Digital Push-Pull Locks",
       "price": 24400,
       "isNew": true,
       "hasVariants": true,
@@ -1486,7 +1486,7 @@ window.KATTA_DATA = {
       "brand": "Dorset",
       "brandSlug": "dorset",
       "category": "digital-push-pull-lock",
-      "categoryLabel": "Digital Push Pull Lock",
+      "categoryLabel": "Digital Push-Pull Locks",
       "price": 22400,
       "isNew": true,
       "hasVariants": true,

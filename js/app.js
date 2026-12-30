@@ -112,7 +112,7 @@
       headerMount.innerHTML = `
         <div class="topbar">
           <div class="container topbar-inner">
-            <p class="topbar-note"><strong>Free shipping</strong> on every order. No minimum. Jaipur delivery.</p>
+            <p class="topbar-note"><strong>Free delivery</strong> on every order · No minimum · Jaipur</p>
             <div class="topbar-links">
               <a href="${D.site.phoneHref}">${ICON.phone}<span>${D.site.phoneDisplay}</span></a>
               <a href="${waUrl('Hi Katta Interiors, I have a question.')}" target="_blank" rel="noopener">
@@ -127,7 +127,7 @@
               <span class="brand-mark">${ICON.brand}</span>
               <span class="brand-wordmark">
                 <strong>KATTA</strong>
-                <span>Interior</span>
+                <span>Interiors</span>
               </span>
             </a>
 
@@ -210,7 +210,7 @@
                   <span class="brand-mark" style="background:#F6F2EB;color:#141412;">${ICON.brand}</span>
                   <span class="brand-wordmark">
                     <strong style="color:#F6F2EB;">KATTA</strong>
-                    <span style="color:rgba(246,242,235,0.65);">Interior</span>
+                    <span style="color:rgba(246,242,235,0.65);">Interiors</span>
                   </span>
                 </a>
                 <p>Everything to finish a home, shop or site. Based in ${esc(D.site.location)}.</p>
@@ -250,7 +250,7 @@
             </div>
             <div class="footer-bottom">
               <span>${esc(D.site.copyright)}</span>
-              <span>Jaipur, Rajasthan · Free delivery · UPI on Delivery available</span>
+              <span>Jaipur, Rajasthan · Free delivery · UPI on Delivery</span>
             </div>
           </div>
         </footer>
