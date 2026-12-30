@@ -55,6 +55,8 @@
         </aside>
 
         <div>
+          <div class="quick-pills" id="quick-pills" role="tablist" aria-label="Quick category filters"></div>
+
           <div class="shop-toolbar">
             <p class="shop-count" id="shop-count">Loading catalog…</p>
             <div class="shop-controls">
@@ -73,6 +75,14 @@
 
           <div class="active-chips" id="active-chips"></div>
           <div class="products-grid" id="shop-grid"></div>
+
+          <section class="recent-strip" id="recent-strip" hidden>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
+              <h2 class="display-md">Recently viewed</h2>
+              <button type="button" class="remove-link" id="clear-recent-btn">Clear history</button>
+            </div>
+            <div class="recent-grid" id="recent-grid"></div>
+          </section>
         </div>
       </div>
     </section>

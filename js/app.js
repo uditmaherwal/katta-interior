@@ -12,6 +12,8 @@
 
   const CART_KEY = 'katta-cart-v1';
   const WISH_KEY = 'katta-wish-v1';
+  const RECENT_KEY = 'katta-recent-v1';
+  const NOTE_KEY = 'katta-cart-note-v1';
   const THEME_KEY = 'katta-theme';
 
   /* ---------- Utilities ---------- */
@@ -50,9 +52,16 @@
   /* ---------- State ---------- */
   let cart = readStore(CART_KEY, []);       // [{ id, qty }]
   let wishlist = readStore(WISH_KEY, []);   // [id, ...]
+  let recent = readStore(RECENT_KEY, []);   // [id, ...]
+  let cartNote = '';
+  try { cartNote = localStorage.getItem(NOTE_KEY) || ''; } catch {}
 
   const saveCart = () => { writeStore(CART_KEY, cart); updateBadges(); };
   const saveWish = () => { writeStore(WISH_KEY, wishlist); updateBadges(); };
+  const trackRecent = (id) => {
+    recent = [id, ...recent.filter((x) => x !== id)].slice(0, 4);
+    writeStore(RECENT_KEY, recent);
+  };
 
   /* ---------- Toast ---------- */
   let toastTimer;
@@ -495,7 +504,12 @@
 
     let total = 0;
     const lines = [];
-    body.innerHTML = cart.map((item) => {
+    const deliveryBanner = `
+      <div class="cart-delivery-bar">
+        ${ICON.truck.replace('<svg ', '<svg width="18" height="18" ')}
+        <span><strong>Free Jaipur delivery</strong> unlocked · Pay online or via UPI on Delivery</span>
+      </div>`;
+    body.innerHTML = deliveryBanner + cart.map((item) => {
       const p = findProduct(item.id);
       if (!p) return '';
       const sub = p.price * item.qty;
@@ -521,18 +535,30 @@
       `;
     }).join('');
 
-    const waText = `Hi Katta Interiors, I would like to order these items:\n\n${lines.join('\n')}\n\nEstimated total: ${formatINR(total)} (incl. GST)\nDelivery: Jaipur`;
+    const buildCartWaUrl = () => {
+      const note = (document.getElementById('cart-order-note')?.value || cartNote || '').trim();
+      const extra = note ? `\n\nDelivery note / area:\n${note}` : '';
+      return waUrl(`Hi Katta Interiors, I would like to order these items:\n\n${lines.join('\n')}\n\nEstimated total: ${formatINR(total)} (incl. GST)\nDelivery: Jaipur${extra}`);
+    };
     foot.innerHTML = `
+      <input type="text" id="cart-order-note" class="cart-note" value="${esc(cartNote)}"
+        placeholder="Optional: area / site note (e.g. Vaishali Nagar)" aria-label="Delivery note or area" />
       <div class="drawer-total">
         <span>Subtotal <small class="muted">(incl. GST)</small></span>
         <strong id="cart-subtotal-val">${formatINR(lastRenderedTotal)}</strong>
       </div>
-      <p style="font-size:12px;color:var(--ink-muted);">Free delivery on every order. Pay online or via UPI on Delivery.</p>
-      <a class="btn btn-whatsapp btn-block" href="${waUrl(waText)}" target="_blank" rel="noopener">
+      <a class="btn btn-whatsapp btn-block" id="cart-wa-checkout" href="${buildCartWaUrl()}" target="_blank" rel="noopener">
         ${ICON.wa.replace('<svg ', '<svg width="16" height="16" ')} Checkout on WhatsApp
       </a>
       <button type="button" class="btn btn-outline btn-sm btn-block" id="clear-cart-btn">Clear cart</button>
     `;
+    const noteEl = document.getElementById('cart-order-note');
+    noteEl?.addEventListener('input', () => {
+      cartNote = noteEl.value;
+      try { localStorage.setItem(NOTE_KEY, cartNote); } catch {}
+      const link = document.getElementById('cart-wa-checkout');
+      if (link) link.href = buildCartWaUrl();
+    });
     animateTotalValue(document.getElementById('cart-subtotal-val'), lastRenderedTotal, total);
   }
 
@@ -591,12 +617,39 @@
     document.body.style.overflow = 'hidden';
   }
 
+  function getPairRecommendations(p) {
+    const map = {
+      sunmica: ['jivanjor-adhesives', 'louvers-panels'],
+      'louvers-panels': ['jivanjor-adhesives', 'lighting'],
+      'digital-lock': ['door-locks', 'lighting'],
+      'digital-push-pull-lock': ['door-locks', 'lighting'],
+      'furniture-fitting': ['kitchen-hardware', 'jivanjor-adhesives'],
+      'kitchen-hardware': ['furniture-fitting', 'lighting'],
+      'switches-and-accessories': ['lighting', 'fans'],
+      lighting: ['switches-and-accessories', 'fans'],
+      fans: ['switches-and-accessories', 'lighting'],
+      tiling: ['apollo-cpvc-fittings-pipes', 'jivanjor-adhesives'],
+      'apollo-cpvc-fittings-pipes': ['tiling', 'jivanjor-adhesives'],
+      'jivanjor-adhesives': ['sunmica', 'louvers-panels'],
+      'door-locks': ['digital-lock', 'furniture-fitting'],
+    };
+    const cats = map[p.category] || ['jivanjor-adhesives', 'lighting'];
+    const picks = [];
+    for (const c of cats) {
+      const hit = D.products.find((x) => x.category === c && x.id !== p.id);
+      if (hit) picks.push(hit);
+    }
+    return picks.slice(0, 2);
+  }
+
   function openQuickView(id) {
     const p = findProduct(id);
     if (!p) return;
+    trackRecent(id);
     const host = document.getElementById('quickview-content');
     if (!host) return;
     const wished = wishlist.includes(p.id);
+    const pairs = getPairRecommendations(p);
     host.innerHTML = `
       <div class="qv-grid">
         <div class="qv-media">
@@ -625,8 +678,26 @@
           </div>
         </div>
       </div>
+      ${pairs.length ? `
+        <div class="qv-bundle">
+          <h4>Complete the job · Often bought together</h4>
+          <div class="qv-bundle-grid">
+            ${pairs.map((bp) => `
+              <div class="qv-bundle-item">
+                <img src="${esc(bp.image)}" alt="${esc(bp.name)}" />
+                <div>
+                  <strong data-qv="${esc(bp.id)}" style="cursor:pointer;">${esc(bp.brand)} ${esc(bp.name)}</strong>
+                  <span>${formatINR(bp.price)}</span>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-add-cart="${esc(bp.id)}">+ Add</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
     `;
     openPanel('quickview-modal');
+    window._kattaRefreshRecent?.();
   }
 
   function openArticle(id) {
@@ -712,14 +783,30 @@
       megaToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
-    // Live search
+    // Live search + IKEA-style popular searches on empty focus
     const input = document.getElementById('header-search-input');
     const dropdown = document.getElementById('search-dropdown');
     const form = document.getElementById('header-search-form');
+    const popularTerms = ['Digital lock', 'Walnut laminate', 'Soft close kabja', 'LED panel', 'Exhaust fan', 'Tile adhesive', 'CPVC valve'];
+    const showPopular = () => {
+      if (!dropdown) return;
+      dropdown.innerHTML = `
+        <div class="search-popular">
+          <span class="search-popular-label">Popular searches</span>
+          <div class="search-popular-chips">
+            ${popularTerms.map((term) => `<a class="popular-chip" href="shop.html?q=${encodeURIComponent(term)}">${esc(term)}</a>`).join('')}
+          </div>
+        </div>
+      `;
+      dropdown.classList.add('open');
+    };
     if (input && dropdown) {
+      input.addEventListener('focus', () => {
+        if (input.value.trim().length < 2) showPopular();
+      });
       input.addEventListener('input', () => {
         const q = input.value.trim();
-        if (q.length < 2) { dropdown.classList.remove('open'); return; }
+        if (q.length < 2) { showPopular(); return; }
         const hits = matchProducts(q).slice(0, 7);
         if (!hits.length) {
           dropdown.innerHTML = `<div class="search-empty">No matches for “${esc(q)}”. <a href="${waUrl('Hi Katta Interiors, do you stock: ' + q)}" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent);">Ask on WhatsApp</a></div>`;
@@ -919,23 +1006,114 @@
       }
     }
 
-    // Ideas preview (3 curated cards)
-    const ideasEl = document.getElementById('home-ideas-grid');
-    if (ideasEl) {
-      const picks = [D.ideas[0], D.ideas[5], D.ideas[6]];
-      ideasEl.innerHTML = picks.map((item) => `
-        <a class="idea-card reveal" href="shop.html?category=${encodeURIComponent(item.category)}">
-          <div class="idea-media"><img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" /></div>
-          <div class="idea-body">
-            <span class="idea-room">${esc(item.room)}</span>
-            <h3>${esc(item.title)}</h3>
-            <div class="idea-product">
-              <span>${esc(item.product)}</span>
-              <strong>${esc(item.price)}</strong>
-            </div>
+    // IKEA-inspired Interactive "Shop the Room" Hotspot Canvas
+    const tabsEl = document.getElementById('room-tabs');
+    const stageEl = document.getElementById('hotspot-stage');
+    if (tabsEl && stageEl) {
+      const rooms = [
+        {
+          id: 'door',
+          label: 'Main Door',
+          heading: 'Entryway Security & Lighting',
+          note: 'Fingerprint locks, handles, and warm entry lighting curated for solid wood and flush doors.',
+          image: 'images/ideas/dark-door.webp',
+          pins: [
+            { x: '48%', y: '56%', pid: '2ccddc79-1d00-4ef6-811d-6637a8401479' },
+            { x: '31%', y: '52%', pid: 'e7e7452b-48db-44aa-8f0f-20221b3ba495' },
+            { x: '74%', y: '24%', pid: 'f16bf4e1-f899-42fc-a920-b0318b2d39a3' },
+          ],
+        },
+        {
+          id: 'living',
+          label: 'Living Room',
+          heading: 'Texture, Airflow & Controls',
+          note: 'Combine fluted louver panels, silent air circulation, and matching switchgear.',
+          image: 'images/ideas/terracotta-louver.webp',
+          pins: [
+            { x: '34%', y: '44%', pid: '0404a6a5-cd85-442e-8b9d-5394dda2b579' },
+            { x: '68%', y: '34%', pid: '045046fa-c4b1-43b0-921c-9ef6c9400956' },
+            { x: '52%', y: '72%', pid: '21fb1313-9ae2-4787-8472-9704e1efe2d1' },
+          ],
+        },
+        {
+          id: 'kitchen',
+          label: 'Kitchen',
+          heading: 'Everyday Smooth Fittings',
+          note: 'Soft-close hinges, full-extension tandem drawers, and smart corner storage built for daily use.',
+          image: 'images/ideas/soft-close-drawer.webp',
+          pins: [
+            { x: '52%', y: '50%', pid: '323af1e0-f82a-4b6a-b854-ccf0f3fd61bd' },
+            { x: '28%', y: '38%', pid: '42a4ca8c-526c-4007-8716-15eedb7031f8' },
+            { x: '76%', y: '66%', pid: 'fb7d723c-1b62-47b0-b22c-e8b6105773b7' },
+          ],
+        },
+      ];
+
+      let activeRoomIdx = 0;
+      let activePinIdx = 0;
+
+      const renderRoom = () => {
+        const room = rooms[activeRoomIdx];
+        tabsEl.innerHTML = rooms.map((r, i) => `
+          <button type="button" class="room-tab ${i === activeRoomIdx ? 'active' : ''}" data-room-idx="${i}" role="tab" aria-selected="${i === activeRoomIdx}">
+            ${esc(r.label)}
+          </button>
+        `).join('');
+
+        const resolvedPins = room.pins
+          .map((pin) => ({ ...pin, product: findProduct(pin.pid) }))
+          .filter((pin) => pin.product);
+
+        stageEl.innerHTML = `
+          <div class="hotspot-canvas">
+            <img src="${esc(room.image)}" alt="${esc(room.label)} inspiration setup" />
+            ${resolvedPins.map((pin, i) => `
+              <button type="button" class="hotspot-pin ${i === activePinIdx ? 'active' : ''}"
+                style="--x:${pin.x};--y:${pin.y};" data-pin-idx="${i}"
+                aria-label="Inspect ${esc(pin.product.name)}"></button>
+            `).join('')}
           </div>
-        </a>
-      `).join('');
+          <div class="hotspot-sidebar">
+            <div class="hotspot-sidebar-head">
+              <span>${esc(room.label)} · ${resolvedPins.length} items</span>
+              <h3>${esc(room.heading)}</h3>
+              <p>${esc(room.note)}</p>
+            </div>
+            <div class="hotspot-items">
+              ${resolvedPins.map((pin, i) => `
+                <div class="hotspot-item ${i === activePinIdx ? 'active' : ''}" data-pin-idx="${i}">
+                  <img src="${esc(pin.product.image)}" alt="${esc(pin.product.name)}" data-qv="${esc(pin.product.id)}" />
+                  <div class="hotspot-item-meta" data-qv="${esc(pin.product.id)}">
+                    <small>${esc(pin.product.brand)}</small>
+                    <strong>${esc(pin.product.name)}</strong>
+                    <span>${formatINR(pin.product.price)}</span>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" data-add-cart="${esc(pin.product.id)}">+ Add</button>
+                </div>
+              `).join('')}
+            </div>
+            <a class="btn btn-primary btn-sm btn-block" style="margin-top:auto;" href="ideas.html">Explore all room ideas →</a>
+          </div>
+        `;
+      };
+
+      renderRoom();
+      tabsEl.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-room-idx]');
+        if (!t) return;
+        activeRoomIdx = Number(t.dataset.roomIdx);
+        activePinIdx = 0;
+        renderRoom();
+      });
+      stageEl.addEventListener('click', (e) => {
+        if (e.target.closest('[data-add-cart]') || e.target.closest('[data-qv]')) return;
+        const p = e.target.closest('[data-pin-idx]');
+        if (!p) return;
+        activePinIdx = Number(p.dataset.pinIdx);
+        stageEl.querySelectorAll('.hotspot-pin, .hotspot-item').forEach((el) => {
+          el.classList.toggle('active', Number(el.dataset.pinIdx) === activePinIdx);
+        });
+      });
     }
 
     // Material list WhatsApp quote form
@@ -985,9 +1163,11 @@
       q: params.get('q') || '',
       sort: 'featured',
       onlyNew: false,
+      maxPrice: null,
     };
 
     const grid = document.getElementById('shop-grid');
+    const pillsEl = document.getElementById('quick-pills');
     const countEl = document.getElementById('shop-count');
     const chipsEl = document.getElementById('active-chips');
     const catList = document.getElementById('filter-cats');
@@ -996,6 +1176,39 @@
     const newCheck = document.getElementById('filter-new');
     const searchInput = document.getElementById('header-search-input');
     if (searchInput && state.q) searchInput.value = state.q;
+
+    const renderPills = () => {
+      if (!pillsEl) return;
+      const pills = [
+        { label: 'All', kind: 'all', active: state.category === 'all' && !state.onlyNew && !state.maxPrice },
+        { label: 'Under ₹500', kind: 'price', val: 500, active: state.maxPrice === 500, accent: true },
+        { label: 'New arrivals', kind: 'new', active: state.onlyNew, accent: true },
+        ...D.categories.slice(0, 8).map((c) => ({
+          label: c.name, kind: 'cat', val: c.slug, active: state.category === c.slug,
+        })),
+      ];
+      pillsEl.innerHTML = pills.map((pl) => `
+        <button type="button" class="quick-pill ${pl.active ? 'active' : ''} ${pl.accent ? 'quick-pill-accent' : ''}"
+          data-pill-kind="${pl.kind}" data-pill-val="${esc(pl.val || '')}">${esc(pl.label)}</button>
+      `).join('');
+    };
+
+    const renderRecent = () => {
+      const strip = document.getElementById('recent-strip');
+      const rGrid = document.getElementById('recent-grid');
+      if (!strip || !rGrid) return;
+      const items = recent.map(findProduct).filter(Boolean);
+      if (!items.length) { strip.hidden = true; return; }
+      strip.hidden = false;
+      rGrid.innerHTML = items.map(productCardHTML).join('');
+      window._kattaWireShimmer?.(rGrid);
+    };
+    window._kattaRefreshRecent = renderRecent;
+    document.getElementById('clear-recent-btn')?.addEventListener('click', () => {
+      recent = [];
+      writeStore(RECENT_KEY, recent);
+      renderRecent();
+    });
 
     const countsByCat = {};
     D.products.forEach((p) => { countsByCat[p.category] = (countsByCat[p.category] || 0) + 1; });
@@ -1028,10 +1241,15 @@
       if (state.category !== 'all') list = list.filter((p) => p.category === state.category);
       if (state.brands.length) list = list.filter((p) => state.brands.includes(p.brandSlug));
       if (state.onlyNew) list = list.filter((p) => p.isNew);
+      if (state.maxPrice) list = list.filter((p) => p.price <= state.maxPrice);
+      if (state.maxPrice) {
+        chips.push(`<span class="active-chip">Under ${formatINR(state.maxPrice)} <button type="button" data-clear-price aria-label="Remove price filter">×</button></span>`);
+      }
       if (state.q) {
         const hits = new Set(matchProducts(state.q).map((x) => x.id));
         list = list.filter((p) => hits.has(p.id));
       }
+      renderPills();
 
       if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
       else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
@@ -1048,6 +1266,9 @@
         const b = D.brands.find((x) => x.slug === bs);
         chips.push(`<span class="active-chip">${esc(b?.name || bs)} <button type="button" data-clear-brand="${esc(bs)}" aria-label="Remove brand">×</button></span>`);
       });
+      if (state.maxPrice) {
+        chips.push(`<span class="active-chip">Under ${formatINR(state.maxPrice)} <button type="button" data-clear-price aria-label="Remove price filter">×</button></span>`);
+      }
       if (state.q) {
         chips.push(`<span class="active-chip">“${esc(state.q)}” <button type="button" data-clear-q aria-label="Clear search">×</button></span>`);
       }
@@ -1072,6 +1293,27 @@
 
     renderFilters();
     applyAndRender();
+    renderRecent();
+
+    pillsEl?.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-pill-kind]');
+      if (!b) return;
+      const kind = b.dataset.pillKind;
+      const val = b.dataset.pillVal;
+      if (kind === 'all') {
+        state.category = 'all'; state.onlyNew = false; state.maxPrice = null;
+        if (newCheck) newCheck.checked = false;
+      } else if (kind === 'price') {
+        state.maxPrice = state.maxPrice === Number(val) ? null : Number(val);
+      } else if (kind === 'new') {
+        state.onlyNew = !state.onlyNew;
+        if (newCheck) newCheck.checked = state.onlyNew;
+      } else if (kind === 'cat') {
+        state.category = state.category === val ? 'all' : val;
+      }
+      renderFilters();
+      applyAndRender();
+    });
 
     catList.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-cat]');
@@ -1090,7 +1332,7 @@
     sortSel?.addEventListener('change', () => { state.sort = sortSel.value; applyAndRender(); });
     newCheck?.addEventListener('change', () => { state.onlyNew = newCheck.checked; applyAndRender(); });
     document.getElementById('clear-all-filters')?.addEventListener('click', () => {
-      state = { category: 'all', brands: [], q: '', sort: 'featured', onlyNew: false };
+      state = { category: 'all', brands: [], q: '', sort: 'featured', onlyNew: false, maxPrice: null };
       if (newCheck) newCheck.checked = false;
       if (sortSel) sortSel.value = 'featured';
       if (searchInput) searchInput.value = '';
@@ -1100,9 +1342,10 @@
       if (e.target.closest('[data-clear-cat]')) { state.category = 'all'; renderFilters(); applyAndRender(); }
       const cb = e.target.closest('[data-clear-brand]');
       if (cb) { state.brands = state.brands.filter((x) => x !== cb.dataset.clearBrand); renderFilters(); applyAndRender(); }
+      if (e.target.closest('[data-clear-price]')) { state.maxPrice = null; applyAndRender(); }
       if (e.target.closest('[data-clear-q]')) { state.q = ''; if (searchInput) searchInput.value = ''; applyAndRender(); }
       if (e.target.closest('#reset-filters-empty')) {
-        state = { category: 'all', brands: [], q: '', sort: 'featured', onlyNew: false };
+        state = { category: 'all', brands: [], q: '', sort: 'featured', onlyNew: false, maxPrice: null };
         if (newCheck) newCheck.checked = false;
         renderFilters(); applyAndRender();
       }
