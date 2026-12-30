@@ -1041,10 +1041,10 @@ ul, ol { padding: 0; list-style: none; }
   object-fit: contain;
   transition: transform 460ms var(--ease);
 }
-/* Studio cutouts: dissolve pure white edges into the warm stone plinth */
+/* Studio cutouts: dissolve white & off-white studio edges into the warm stone plinth */
 .product-media.media-studio img {
   mix-blend-mode: multiply;
-  filter: contrast(1.03) saturate(1.04);
+  filter: brightness(1.04) contrast(1.06) saturate(1.04);
 }
 .product-card:hover .product-media.media-studio img { transform: scale(1.065); }
 
@@ -1057,23 +1057,23 @@ ul, ol { padding: 0; list-style: none; }
   object-fit: cover;
   object-position: center;
   mix-blend-mode: normal;
-  filter: contrast(1.02) saturate(1.04);
+  filter: contrast(1.03) saturate(1.05);
 }
 .product-card:hover .product-media.media-bleed img { transform: scale(1.055); }
 
-/* Laminate & louver swatch cards: clean edge-to-edge texture crop */
+/* Laminate & louver swatch cards: physically cropped edge-to-edge texture */
 .product-media.media-swatch {
   padding: 0;
   background: #ECE6DA;
 }
 .product-media.media-swatch img {
   object-fit: cover;
-  object-position: 50% 42%;
-  transform: scale(1.16);
+  object-position: center;
+  transform: scale(1);
   mix-blend-mode: normal;
   filter: contrast(1.02) saturate(1.05);
 }
-.product-card:hover .product-media.media-swatch img { transform: scale(1.22); }
+.product-card:hover .product-media.media-swatch img { transform: scale(1.06); }
 
 /* Subtle top/bottom vignette on full-bleed & swatch cards for badge legibility */
 .product-media.media-bleed::after,
@@ -2401,8 +2401,8 @@ ul, ol { padding: 0; list-style: none; }
 }
 .qv-media.media-swatch img {
   object-fit: cover;
-  object-position: 50% 42%;
-  transform: scale(1.16);
+  object-position: center;
+  transform: scale(1);
   mix-blend-mode: normal;
 }
 .qv-info { display: flex; flex-direction: column; gap: 14px; padding: 4px 44px 4px 0; }
