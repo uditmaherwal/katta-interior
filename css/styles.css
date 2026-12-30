@@ -452,11 +452,17 @@ ul, ol { padding: 0; list-style: none; }
 .search-result-item img {
   width: 48px; height: 48px;
   object-fit: contain;
-  background: #FFFFFF;
+  background: linear-gradient(155deg, #F8F4ED 0%, #EDE7DB 100%);
   border-radius: 8px;
-  padding: 4px;
+  padding: 5px;
   border: 1px solid var(--border);
 }
+.search-result-item img.is-bleed,
+.search-result-item img.is-swatch {
+  object-fit: cover;
+  padding: 0;
+}
+.search-result-item img.is-studio { mix-blend-mode: multiply; }
 .search-result-meta strong {
   display: block;
   font-size: 13.5px;
@@ -943,17 +949,23 @@ ul, ol { padding: 0; list-style: none; }
   aspect-ratio: 4 / 3;
   display: grid;
   place-items: center;
-  background: #F4F0E9;
+  background: linear-gradient(155deg, #F7F3EC 0%, #ECE6DA 100%);
   border-radius: var(--radius-sm);
-  padding: 14px;
+  padding: 16px;
   margin-bottom: 14px;
   overflow: hidden;
+  border: 1px solid rgba(20, 20, 18, 0.05);
 }
-[data-theme="dark"] .cat-visual { background: #262420; }
+[data-theme="dark"] .cat-visual {
+  background: linear-gradient(155deg, #EAE4D9 0%, #DDD6C8 100%);
+  border-color: rgba(244, 239, 230, 0.08);
+}
 .cat-visual img {
   max-height: 100%;
   max-width: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03) saturate(1.04);
   transition: transform 360ms var(--ease);
 }
 .cat-card:hover .cat-visual img { transform: scale(1.08); }
@@ -1008,29 +1020,79 @@ ul, ol { padding: 0; list-style: none; }
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
 }
+/* ---------- Unified Gallery Product Media System ---------- */
 .product-media {
   position: relative;
   aspect-ratio: 1 / 1;
-  background: #FFFFFF;
+  background: linear-gradient(155deg, #F8F4ED 0%, #EDE7DB 100%);
+  border-bottom: 1px solid var(--border);
   padding: 20px;
   display: grid;
   place-items: center;
   overflow: hidden;
   cursor: pointer;
 }
+[data-theme="dark"] .product-media {
+  background: linear-gradient(155deg, #ECE6DA 0%, #DFD8CA 100%);
+}
 .product-media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 400ms var(--ease);
+  transition: transform 460ms var(--ease);
 }
-.product-card:hover .product-media img { transform: scale(1.06); }
+/* Studio cutouts: dissolve pure white edges into the warm stone plinth */
+.product-media.media-studio img {
+  mix-blend-mode: multiply;
+  filter: contrast(1.03) saturate(1.04);
+}
+.product-card:hover .product-media.media-studio img { transform: scale(1.065); }
+
+/* Full-bleed architectural/lifestyle photography */
+.product-media.media-bleed {
+  padding: 0;
+  background: var(--bg-obsidian);
+}
+.product-media.media-bleed img {
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: normal;
+  filter: contrast(1.02) saturate(1.04);
+}
+.product-card:hover .product-media.media-bleed img { transform: scale(1.055); }
+
+/* Laminate & louver swatch cards: clean edge-to-edge texture crop */
+.product-media.media-swatch {
+  padding: 0;
+  background: #ECE6DA;
+}
+.product-media.media-swatch img {
+  object-fit: cover;
+  object-position: 50% 42%;
+  transform: scale(1.16);
+  mix-blend-mode: normal;
+  filter: contrast(1.02) saturate(1.05);
+}
+.product-card:hover .product-media.media-swatch img { transform: scale(1.22); }
+
+/* Subtle top/bottom vignette on full-bleed & swatch cards for badge legibility */
+.product-media.media-bleed::after,
+.product-media.media-swatch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(16, 15, 13, 0.16) 0%, transparent 28%, transparent 78%, rgba(16, 15, 13, 0.14) 100%);
+  pointer-events: none;
+}
+
 .product-badge {
   position: absolute;
   top: 12px; left: 12px;
+  z-index: 2;
   padding: 4px 9px;
   border-radius: var(--radius-full);
-  background: #141412;
+  background: rgba(20, 20, 18, 0.9);
+  backdrop-filter: blur(6px);
   color: #F6F2EB;
   font-family: var(--font-mono);
   font-size: 10px;
@@ -1040,6 +1102,7 @@ ul, ol { padding: 0; list-style: none; }
 .product-wish {
   position: absolute;
   top: 10px; right: 10px;
+  z-index: 2;
   width: 36px; height: 36px;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.9);
@@ -1460,10 +1523,17 @@ ul, ol { padding: 0; list-style: none; }
 .hotspot-item img {
   width: 60px; height: 60px;
   object-fit: contain;
-  background: #FFFFFF;
+  background: linear-gradient(155deg, #F8F4ED 0%, #EDE7DB 100%);
   border-radius: 8px;
   padding: 5px;
+  border: 1px solid rgba(20, 20, 18, 0.06);
 }
+.hotspot-item img.is-bleed,
+.hotspot-item img.is-swatch {
+  object-fit: cover;
+  padding: 0;
+}
+.hotspot-item img.is-swatch { object-position: 50% 42%; }
 .hotspot-item-meta small {
   display: block;
   font-family: var(--font-mono);
@@ -1583,10 +1653,17 @@ ul, ol { padding: 0; list-style: none; }
 .qv-bundle-item img {
   width: 54px; height: 54px;
   object-fit: contain;
-  background: #FFFFFF;
+  background: linear-gradient(155deg, #F8F4ED 0%, #EDE7DB 100%);
   border-radius: 6px;
-  padding: 4px;
+  padding: 5px;
+  border: 1px solid rgba(20, 20, 18, 0.06);
 }
+.qv-bundle-item img.is-bleed,
+.qv-bundle-item img.is-swatch {
+  object-fit: cover;
+  padding: 0;
+}
+.qv-bundle-item img.is-swatch { object-position: 50% 42%; }
 .qv-bundle-item strong {
   display: block;
   font-size: 12.5px;
@@ -2189,10 +2266,17 @@ ul, ol { padding: 0; list-style: none; }
 .drawer-item img {
   width: 72px; height: 72px;
   object-fit: contain;
-  background: #FFFFFF;
+  background: linear-gradient(155deg, #F8F4ED 0%, #EDE7DB 100%);
   border-radius: 8px;
   padding: 6px;
+  border: 1px solid rgba(20, 20, 18, 0.06);
 }
+.drawer-item img.is-bleed,
+.drawer-item img.is-swatch {
+  object-fit: cover;
+  padding: 0;
+}
+.drawer-item img.is-swatch { object-position: 50% 42%; }
 .drawer-item-meta h4 {
   font-size: 13.5px;
   font-weight: 500;
@@ -2290,14 +2374,37 @@ ul, ol { padding: 0; list-style: none; }
 .qv-media {
   aspect-ratio: 1 / 1;
   max-height: 380px;
-  background: #FFFFFF;
+  background: linear-gradient(155deg, #F8F4ED 0%, #EDE7DB 100%);
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  padding: 22px;
+  padding: 24px;
   display: grid;
   place-items: center;
+  overflow: hidden;
 }
 .qv-media img { width: 100%; height: 100%; object-fit: contain; }
+.qv-media.media-studio img {
+  mix-blend-mode: multiply;
+  filter: contrast(1.03) saturate(1.04);
+}
+.qv-media.media-bleed {
+  padding: 0;
+  background: var(--bg-obsidian);
+}
+.qv-media.media-bleed img {
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+.qv-media.media-swatch {
+  padding: 0;
+  background: #ECE6DA;
+}
+.qv-media.media-swatch img {
+  object-fit: cover;
+  object-position: 50% 42%;
+  transform: scale(1.16);
+  mix-blend-mode: normal;
+}
 .qv-info { display: flex; flex-direction: column; gap: 14px; padding: 4px 44px 4px 0; }
 .qv-price {
   font-family: var(--font-mono);

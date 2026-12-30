@@ -540,7 +540,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/switches-and-accessories-1-2f99cf33.webp",
       "remoteUrl": "https://www.kattainterior.in/product/2f99cf33-76f9-4c5d-a778-adb6dd1c4846",
-      "subcategory": "Switches"
+      "subcategory": "Switches",
+      "mediaStyle": "studio"
     },
     {
       "id": "81fac1b6-ff01-4ccf-98cd-59020f256e1e",
@@ -554,7 +555,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/switches-and-accessories-2-81fac1b6.webp",
       "remoteUrl": "https://www.kattainterior.in/product/81fac1b6-ff01-4ccf-98cd-59020f256e1e",
-      "subcategory": "Switches"
+      "subcategory": "Switches",
+      "mediaStyle": "studio"
     },
     {
       "id": "92088739-f497-4eb7-9504-1b1a7f33e0c1",
@@ -568,7 +570,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/switches-and-accessories-3-92088739.webp",
       "remoteUrl": "https://www.kattainterior.in/product/92088739-f497-4eb7-9504-1b1a7f33e0c1",
-      "subcategory": "Switches"
+      "subcategory": "Switches",
+      "mediaStyle": "studio"
     },
     {
       "id": "c8480654-b815-4201-ac3c-801a38fa6af8",
@@ -582,7 +585,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/switches-and-accessories-4-c8480654.webp",
       "remoteUrl": "https://www.kattainterior.in/product/c8480654-b815-4201-ac3c-801a38fa6af8",
-      "subcategory": "Switches"
+      "subcategory": "Switches",
+      "mediaStyle": "studio"
     },
     {
       "id": "ff58c9db-b29b-4cdc-92c8-e61c6c77cfd1",
@@ -596,7 +600,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/switches-and-accessories-5-ff58c9db.webp",
       "remoteUrl": "https://www.kattainterior.in/product/ff58c9db-b29b-4cdc-92c8-e61c6c77cfd1",
-      "subcategory": "Switches"
+      "subcategory": "Switches",
+      "mediaStyle": "studio"
     },
     {
       "id": "2145b9b3-9f0a-44c3-8c48-32a5e04b8a5f",
@@ -610,7 +615,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/switches-and-accessories-6-2145b9b3.webp",
       "remoteUrl": "https://www.kattainterior.in/product/2145b9b3-9f0a-44c3-8c48-32a5e04b8a5f",
-      "subcategory": "Switches"
+      "subcategory": "Switches",
+      "mediaStyle": "studio"
     },
     {
       "id": "0fd1c4a8-e901-41dd-b17e-4082c00ba831",
@@ -624,7 +630,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/sunmica-1-0fd1c4a8.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0fd1c4a8-e901-41dd-b17e-4082c00ba831",
-      "subcategory": "1 3Mm Thermoluxe"
+      "subcategory": "1 3Mm Thermoluxe",
+      "mediaStyle": "swatch"
     },
     {
       "id": "1cf2fb5d-ecc1-44e6-a59a-174e68daf46b",
@@ -638,7 +645,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/sunmica-2-1cf2fb5d.webp",
       "remoteUrl": "https://www.kattainterior.in/product/1cf2fb5d-ecc1-44e6-a59a-174e68daf46b",
-      "subcategory": "1 3Mm Thermoluxe"
+      "subcategory": "1 3Mm Thermoluxe",
+      "mediaStyle": "swatch"
     },
     {
       "id": "1d7b3493-8db7-4455-a8c0-4aa29b9efad4",
@@ -652,7 +660,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/sunmica-3-1d7b3493.webp",
       "remoteUrl": "https://www.kattainterior.in/product/1d7b3493-8db7-4455-a8c0-4aa29b9efad4",
-      "subcategory": "1 3Mm Thermoluxe"
+      "subcategory": "1 3Mm Thermoluxe",
+      "mediaStyle": "swatch"
     },
     {
       "id": "2655edcb-2147-4bb6-ba30-2f7f72c9bbdd",
@@ -666,7 +675,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/sunmica-4-2655edcb.webp",
       "remoteUrl": "https://www.kattainterior.in/product/2655edcb-2147-4bb6-ba30-2f7f72c9bbdd",
-      "subcategory": "1 3Mm Thermoluxe"
+      "subcategory": "1 3Mm Thermoluxe",
+      "mediaStyle": "swatch"
     },
     {
       "id": "2e47ce76-c479-4807-95ac-6832f743bf76",
@@ -680,7 +690,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/sunmica-5-2e47ce76.webp",
       "remoteUrl": "https://www.kattainterior.in/product/2e47ce76-c479-4807-95ac-6832f743bf76",
-      "subcategory": "1 3Mm Thermoluxe"
+      "subcategory": "1 3Mm Thermoluxe",
+      "mediaStyle": "swatch"
     },
     {
       "id": "2e9fa0d8-3a3d-4200-9f43-68f7c614c06d",
@@ -694,7 +705,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/sunmica-6-2e9fa0d8.webp",
       "remoteUrl": "https://www.kattainterior.in/product/2e9fa0d8-3a3d-4200-9f43-68f7c614c06d",
-      "subcategory": "1 3Mm Thermoluxe"
+      "subcategory": "1 3Mm Thermoluxe",
+      "mediaStyle": "swatch"
     },
     {
       "id": "328a6f34-6bb3-4a3e-ba08-65be0f321d7a",
@@ -708,7 +720,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/sunmica-7-328a6f34.webp",
       "remoteUrl": "https://www.kattainterior.in/product/328a6f34-6bb3-4a3e-ba08-65be0f321d7a",
-      "subcategory": "1 3Mm Thermoluxe"
+      "subcategory": "1 3Mm Thermoluxe",
+      "mediaStyle": "swatch"
     },
     {
       "id": "3cbd814c-674e-4d3f-b526-6f02d51bfc06",
@@ -722,7 +735,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/sunmica-8-3cbd814c.webp",
       "remoteUrl": "https://www.kattainterior.in/product/3cbd814c-674e-4d3f-b526-6f02d51bfc06",
-      "subcategory": "1 3Mm Thermoluxe"
+      "subcategory": "1 3Mm Thermoluxe",
+      "mediaStyle": "swatch"
     },
     {
       "id": "f16bf4e1-f899-42fc-a920-b0318b2d39a3",
@@ -736,7 +750,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/lighting-1-f16bf4e1.webp",
       "remoteUrl": "https://www.kattainterior.in/product/f16bf4e1-f899-42fc-a920-b0318b2d39a3",
-      "subcategory": "Led Downlighter"
+      "subcategory": "Led Downlighter",
+      "mediaStyle": "studio"
     },
     {
       "id": "3e2d53d2-ce4c-4464-8fcc-6f71354fbc4e",
@@ -750,7 +765,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/lighting-2-3e2d53d2.webp",
       "remoteUrl": "https://www.kattainterior.in/product/3e2d53d2-ce4c-4464-8fcc-6f71354fbc4e",
-      "subcategory": "Led Panels"
+      "subcategory": "Led Panels",
+      "mediaStyle": "studio"
     },
     {
       "id": "6f6e0be0-9c59-4c22-9bde-474b6275f241",
@@ -764,7 +780,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/lighting-3-6f6e0be0.webp",
       "remoteUrl": "https://www.kattainterior.in/product/6f6e0be0-9c59-4c22-9bde-474b6275f241",
-      "subcategory": "Led Panels"
+      "subcategory": "Led Panels",
+      "mediaStyle": "studio"
     },
     {
       "id": "8378af44-4b23-4b20-b295-4dbbb6bb2be8",
@@ -778,7 +795,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/lighting-4-8378af44.webp",
       "remoteUrl": "https://www.kattainterior.in/product/8378af44-4b23-4b20-b295-4dbbb6bb2be8",
-      "subcategory": "Led Panels"
+      "subcategory": "Led Panels",
+      "mediaStyle": "studio"
     },
     {
       "id": "9a241f83-8e4c-41d6-ba5f-b36fa70989bb",
@@ -792,7 +810,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/lighting-5-9a241f83.webp",
       "remoteUrl": "https://www.kattainterior.in/product/9a241f83-8e4c-41d6-ba5f-b36fa70989bb",
-      "subcategory": "Led Downlighter"
+      "subcategory": "Led Downlighter",
+      "mediaStyle": "studio"
     },
     {
       "id": "29207d2b-860d-448b-9595-4fad33eb0d81",
@@ -806,7 +825,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/lighting-6-29207d2b.webp",
       "remoteUrl": "https://www.kattainterior.in/product/29207d2b-860d-448b-9595-4fad33eb0d81",
-      "subcategory": "Led Panels"
+      "subcategory": "Led Panels",
+      "mediaStyle": "studio"
     },
     {
       "id": "35c043ee-7758-4b48-928c-119459917b41",
@@ -820,7 +840,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/lighting-7-35c043ee.webp",
       "remoteUrl": "https://www.kattainterior.in/product/35c043ee-7758-4b48-928c-119459917b41",
-      "subcategory": "Led Panels"
+      "subcategory": "Led Panels",
+      "mediaStyle": "studio"
     },
     {
       "id": "9b29b048-1a3b-4213-a22e-d12687a809ef",
@@ -834,7 +855,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/lighting-8-9b29b048.webp",
       "remoteUrl": "https://www.kattainterior.in/product/9b29b048-1a3b-4213-a22e-d12687a809ef",
-      "subcategory": "Led Cob"
+      "subcategory": "Led Cob",
+      "mediaStyle": "studio"
     },
     {
       "id": "0662a6cb-08fe-4d90-b71c-afae80ff9a3d",
@@ -848,7 +870,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/fans-1-0662a6cb.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0662a6cb-08fe-4d90-b71c-afae80ff9a3d",
-      "subcategory": "Exhaust Fans"
+      "subcategory": "Exhaust Fans",
+      "mediaStyle": "studio"
     },
     {
       "id": "07ce3189-36eb-43f1-950c-ec43c443d085",
@@ -862,7 +885,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/fans-2-07ce3189.webp",
       "remoteUrl": "https://www.kattainterior.in/product/07ce3189-36eb-43f1-950c-ec43c443d085",
-      "subcategory": "Exhaust Fans"
+      "subcategory": "Exhaust Fans",
+      "mediaStyle": "studio"
     },
     {
       "id": "0c2e34d0-ec28-4b71-9167-aa8dffdd9224",
@@ -876,7 +900,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/fans-3-0c2e34d0.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0c2e34d0-ec28-4b71-9167-aa8dffdd9224",
-      "subcategory": "Pedestal Fans"
+      "subcategory": "Pedestal Fans",
+      "mediaStyle": "studio"
     },
     {
       "id": "1266bd8b-336a-4b65-9274-c91d9b8318f7",
@@ -890,7 +915,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/fans-4-1266bd8b.webp",
       "remoteUrl": "https://www.kattainterior.in/product/1266bd8b-336a-4b65-9274-c91d9b8318f7",
-      "subcategory": "Exhaust Fans"
+      "subcategory": "Exhaust Fans",
+      "mediaStyle": "studio"
     },
     {
       "id": "282fd158-145f-4d6f-acd6-501771f7e49f",
@@ -904,7 +930,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/fans-5-282fd158.webp",
       "remoteUrl": "https://www.kattainterior.in/product/282fd158-145f-4d6f-acd6-501771f7e49f",
-      "subcategory": "Wall Fans"
+      "subcategory": "Wall Fans",
+      "mediaStyle": "studio"
     },
     {
       "id": "2c029c7c-ab07-404b-b9b1-12cbf50b5dcc",
@@ -918,7 +945,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/fans-6-2c029c7c.webp",
       "remoteUrl": "https://www.kattainterior.in/product/2c029c7c-ab07-404b-b9b1-12cbf50b5dcc",
-      "subcategory": "Ceiling Fans"
+      "subcategory": "Ceiling Fans",
+      "mediaStyle": "studio"
     },
     {
       "id": "301fe2b6-f09f-473a-a2b6-f93cc49659b2",
@@ -932,7 +960,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/fans-7-301fe2b6.webp",
       "remoteUrl": "https://www.kattainterior.in/product/301fe2b6-f09f-473a-a2b6-f93cc49659b2",
-      "subcategory": "Personal Fans"
+      "subcategory": "Personal Fans",
+      "mediaStyle": "studio"
     },
     {
       "id": "3e9fe5dc-ec1c-40af-9e13-6d474c727eb6",
@@ -946,7 +975,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/fans-8-3e9fe5dc.webp",
       "remoteUrl": "https://www.kattainterior.in/product/3e9fe5dc-ec1c-40af-9e13-6d474c727eb6",
-      "subcategory": "Exhaust Fans"
+      "subcategory": "Exhaust Fans",
+      "mediaStyle": "studio"
     },
     {
       "id": "0404a6a5-cd85-442e-8b9d-5394dda2b579",
@@ -960,7 +990,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/louvers-panels-1-0404a6a5.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0404a6a5-cd85-442e-8b9d-5394dda2b579",
-      "subcategory": "Charcoal Louvers"
+      "subcategory": "Charcoal Louvers",
+      "mediaStyle": "swatch"
     },
     {
       "id": "045046fa-c4b1-43b0-921c-9ef6c9400956",
@@ -974,7 +1005,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/louvers-panels-2-045046fa.webp",
       "remoteUrl": "https://www.kattainterior.in/product/045046fa-c4b1-43b0-921c-9ef6c9400956",
-      "subcategory": "Charcoal Louvers"
+      "subcategory": "Charcoal Louvers",
+      "mediaStyle": "swatch"
     },
     {
       "id": "058fd284-5e91-480b-a2b6-01cb127a4b25",
@@ -988,7 +1020,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/louvers-panels-3-058fd284.webp",
       "remoteUrl": "https://www.kattainterior.in/product/058fd284-5e91-480b-a2b6-01cb127a4b25",
-      "subcategory": "Charcoal Louvers"
+      "subcategory": "Charcoal Louvers",
+      "mediaStyle": "bleed"
     },
     {
       "id": "0a71caa5-1a5e-4c0c-ab57-6f08893c6a28",
@@ -1002,7 +1035,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/louvers-panels-4-0a71caa5.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0a71caa5-1a5e-4c0c-ab57-6f08893c6a28",
-      "subcategory": "Charcoal Louvers"
+      "subcategory": "Charcoal Louvers",
+      "mediaStyle": "swatch"
     },
     {
       "id": "0d1c5afc-d554-4d4a-97ba-2fe59129a374",
@@ -1016,7 +1050,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/louvers-panels-5-0d1c5afc.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0d1c5afc-d554-4d4a-97ba-2fe59129a374",
-      "subcategory": "Charcoal Louvers"
+      "subcategory": "Charcoal Louvers",
+      "mediaStyle": "bleed"
     },
     {
       "id": "0fe2fde9-2ead-4a17-8849-d48482b34cdc",
@@ -1030,7 +1065,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/louvers-panels-6-0fe2fde9.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0fe2fde9-2ead-4a17-8849-d48482b34cdc",
-      "subcategory": "Charcoal Louvers"
+      "subcategory": "Charcoal Louvers",
+      "mediaStyle": "swatch"
     },
     {
       "id": "42a4ca8c-526c-4007-8716-15eedb7031f8",
@@ -1044,7 +1080,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/furniture-fitting-1-42a4ca8c.webp",
       "remoteUrl": "https://www.kattainterior.in/product/42a4ca8c-526c-4007-8716-15eedb7031f8",
-      "subcategory": "Hinges"
+      "subcategory": "Hinges",
+      "mediaStyle": "studio"
     },
     {
       "id": "323af1e0-f82a-4b6a-b854-ccf0f3fd61bd",
@@ -1058,7 +1095,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/furniture-fitting-2-323af1e0.webp",
       "remoteUrl": "https://www.kattainterior.in/product/323af1e0-f82a-4b6a-b854-ccf0f3fd61bd",
-      "subcategory": "Drawer System"
+      "subcategory": "Drawer System",
+      "mediaStyle": "studio"
     },
     {
       "id": "60e3674a-52f6-4210-9022-7a6f09478ba4",
@@ -1072,7 +1110,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/furniture-fitting-3-60e3674a.webp",
       "remoteUrl": "https://www.kattainterior.in/product/60e3674a-52f6-4210-9022-7a6f09478ba4",
-      "subcategory": "Hinges"
+      "subcategory": "Hinges",
+      "mediaStyle": "studio"
     },
     {
       "id": "b72b0d1a-8a09-4d0c-9052-8c0a82ffb40c",
@@ -1086,7 +1125,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/furniture-fitting-4-b72b0d1a.webp",
       "remoteUrl": "https://www.kattainterior.in/product/b72b0d1a-8a09-4d0c-9052-8c0a82ffb40c",
-      "subcategory": "Hinges"
+      "subcategory": "Hinges",
+      "mediaStyle": "studio"
     },
     {
       "id": "14a97480-c631-4079-b70c-7cfcf288526a",
@@ -1100,7 +1140,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/furniture-fitting-5-14a97480.webp",
       "remoteUrl": "https://www.kattainterior.in/product/14a97480-c631-4079-b70c-7cfcf288526a",
-      "subcategory": "Drawer System"
+      "subcategory": "Drawer System",
+      "mediaStyle": "studio"
     },
     {
       "id": "2a7a6b6b-d3be-4ff8-a9d0-bb8ebe76e32f",
@@ -1114,7 +1155,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/furniture-fitting-6-2a7a6b6b.webp",
       "remoteUrl": "https://www.kattainterior.in/product/2a7a6b6b-d3be-4ff8-a9d0-bb8ebe76e32f",
-      "subcategory": "Drawer System"
+      "subcategory": "Drawer System",
+      "mediaStyle": "studio"
     },
     {
       "id": "70f1d8d4-b213-4fb4-87bb-afa1d15ffadf",
@@ -1128,7 +1170,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/furniture-fitting-7-70f1d8d4.webp",
       "remoteUrl": "https://www.kattainterior.in/product/70f1d8d4-b213-4fb4-87bb-afa1d15ffadf",
-      "subcategory": "Sliding Channel"
+      "subcategory": "Sliding Channel",
+      "mediaStyle": "studio"
     },
     {
       "id": "ba980890-acfe-4e32-8ff8-4cfe3a2d8e99",
@@ -1142,7 +1185,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/furniture-fitting-8-ba980890.webp",
       "remoteUrl": "https://www.kattainterior.in/product/ba980890-acfe-4e32-8ff8-4cfe3a2d8e99",
-      "subcategory": "Hinges"
+      "subcategory": "Hinges",
+      "mediaStyle": "studio"
     },
     {
       "id": "535e3b20-cfe2-42d5-b24a-ff40040cc04a",
@@ -1156,7 +1200,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/apollo-cpvc-fittings-pipes-1-535e3b20.webp",
       "remoteUrl": "https://www.kattainterior.in/product/535e3b20-cfe2-42d5-b24a-ff40040cc04a",
-      "subcategory": "Apollo Cpvc Fittings Pipes"
+      "subcategory": "Apollo Cpvc Fittings Pipes",
+      "mediaStyle": "studio"
     },
     {
       "id": "00f4f4ef-e744-4eaf-8771-c3d0e46feba4",
@@ -1170,7 +1215,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/apollo-cpvc-fittings-pipes-2-00f4f4ef.webp",
       "remoteUrl": "https://www.kattainterior.in/product/00f4f4ef-e744-4eaf-8771-c3d0e46feba4",
-      "subcategory": "Apollo Cpvc Fittings Pipes"
+      "subcategory": "Apollo Cpvc Fittings Pipes",
+      "mediaStyle": "bleed"
     },
     {
       "id": "0159575b-8525-4887-bae4-a8d15d1e2fb8",
@@ -1184,7 +1230,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/apollo-cpvc-fittings-pipes-3-0159575b.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0159575b-8525-4887-bae4-a8d15d1e2fb8",
-      "subcategory": "Apollo Cpvc Fittings Pipes"
+      "subcategory": "Apollo Cpvc Fittings Pipes",
+      "mediaStyle": "bleed"
     },
     {
       "id": "077f9284-034f-4db3-b542-566f94f43611",
@@ -1198,7 +1245,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/apollo-cpvc-fittings-pipes-4-077f9284.webp",
       "remoteUrl": "https://www.kattainterior.in/product/077f9284-034f-4db3-b542-566f94f43611",
-      "subcategory": "Apollo Cpvc Fittings Pipes"
+      "subcategory": "Apollo Cpvc Fittings Pipes",
+      "mediaStyle": "bleed"
     },
     {
       "id": "0c013e26-414f-4206-ae77-436cd55be2fd",
@@ -1212,7 +1260,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/apollo-cpvc-fittings-pipes-5-0c013e26.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0c013e26-414f-4206-ae77-436cd55be2fd",
-      "subcategory": "Apollo Cpvc Fittings Pipes"
+      "subcategory": "Apollo Cpvc Fittings Pipes",
+      "mediaStyle": "bleed"
     },
     {
       "id": "0e76238b-9e9d-4071-b46d-627e3d7cb6d2",
@@ -1226,7 +1275,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/apollo-cpvc-fittings-pipes-6-0e76238b.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0e76238b-9e9d-4071-b46d-627e3d7cb6d2",
-      "subcategory": "Apollo Cpvc Fittings Pipes"
+      "subcategory": "Apollo Cpvc Fittings Pipes",
+      "mediaStyle": "bleed"
     },
     {
       "id": "e7e7452b-48db-44aa-8f0f-20221b3ba495",
@@ -1240,7 +1290,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/digital-lock-1-e7e7452b.webp",
       "remoteUrl": "https://www.kattainterior.in/product/e7e7452b-48db-44aa-8f0f-20221b3ba495",
-      "subcategory": "Digital Door Lock"
+      "subcategory": "Digital Door Lock",
+      "mediaStyle": "studio"
     },
     {
       "id": "c9d50f67-392b-4dee-9a9f-8301a8ac3af1",
@@ -1254,7 +1305,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/digital-lock-2-c9d50f67.webp",
       "remoteUrl": "https://www.kattainterior.in/product/c9d50f67-392b-4dee-9a9f-8301a8ac3af1",
-      "subcategory": "Digital Door Lock"
+      "subcategory": "Digital Door Lock",
+      "mediaStyle": "studio"
     },
     {
       "id": "a6737a03-efa6-481a-a793-1dbe19d85759",
@@ -1268,7 +1320,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/digital-lock-3-a6737a03.webp",
       "remoteUrl": "https://www.kattainterior.in/product/a6737a03-efa6-481a-a793-1dbe19d85759",
-      "subcategory": "Digital Door Lock"
+      "subcategory": "Digital Door Lock",
+      "mediaStyle": "studio"
     },
     {
       "id": "4016ba7f-f0d2-4d10-afae-cb15bf0c660c",
@@ -1282,7 +1335,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/digital-lock-4-4016ba7f.webp",
       "remoteUrl": "https://www.kattainterior.in/product/4016ba7f-f0d2-4d10-afae-cb15bf0c660c",
-      "subcategory": "Digital Door Lock"
+      "subcategory": "Digital Door Lock",
+      "mediaStyle": "bleed"
     },
     {
       "id": "01042d15-601a-4105-8cb1-c718d99fd070",
@@ -1296,7 +1350,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/ebco-digital-locks-1-01042d15.webp",
       "remoteUrl": "https://www.kattainterior.in/product/01042d15-601a-4105-8cb1-c718d99fd070",
-      "subcategory": "Ebco Digital Locks"
+      "subcategory": "Ebco Digital Locks",
+      "mediaStyle": "bleed"
     },
     {
       "id": "03b364ca-0eeb-44ab-a64e-ad400ff5c5ff",
@@ -1310,7 +1365,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/ebco-digital-locks-2-03b364ca.webp",
       "remoteUrl": "https://www.kattainterior.in/product/03b364ca-0eeb-44ab-a64e-ad400ff5c5ff",
-      "subcategory": "Ebco Digital Locks"
+      "subcategory": "Ebco Digital Locks",
+      "mediaStyle": "bleed"
     },
     {
       "id": "14c98e00-5f37-4f89-98e9-dbb8e00560f2",
@@ -1324,7 +1380,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/ebco-digital-locks-3-14c98e00.webp",
       "remoteUrl": "https://www.kattainterior.in/product/14c98e00-5f37-4f89-98e9-dbb8e00560f2",
-      "subcategory": "Ebco Digital Locks"
+      "subcategory": "Ebco Digital Locks",
+      "mediaStyle": "bleed"
     },
     {
       "id": "40eecbb5-4a6e-4435-b707-49644c6b8431",
@@ -1338,7 +1395,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/ebco-digital-locks-4-40eecbb5.webp",
       "remoteUrl": "https://www.kattainterior.in/product/40eecbb5-4a6e-4435-b707-49644c6b8431",
-      "subcategory": "Ebco Digital Locks"
+      "subcategory": "Ebco Digital Locks",
+      "mediaStyle": "bleed"
     },
     {
       "id": "1d2bbda6-4472-4837-88f3-9cb5cb99292d",
@@ -1352,7 +1410,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/jivanjor-adhesives-1-1d2bbda6.webp",
       "remoteUrl": "https://www.kattainterior.in/product/1d2bbda6-4472-4837-88f3-9cb5cb99292d",
-      "subcategory": "Jivanjor Adhesives"
+      "subcategory": "Jivanjor Adhesives",
+      "mediaStyle": "studio"
     },
     {
       "id": "21fb1313-9ae2-4787-8472-9704e1efe2d1",
@@ -1366,7 +1425,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/jivanjor-adhesives-2-21fb1313.webp",
       "remoteUrl": "https://www.kattainterior.in/product/21fb1313-9ae2-4787-8472-9704e1efe2d1",
-      "subcategory": "Jivanjor Adhesives"
+      "subcategory": "Jivanjor Adhesives",
+      "mediaStyle": "studio"
     },
     {
       "id": "3029e06b-9082-4319-8f90-f0d3d9bda896",
@@ -1380,7 +1440,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/jivanjor-adhesives-3-3029e06b.webp",
       "remoteUrl": "https://www.kattainterior.in/product/3029e06b-9082-4319-8f90-f0d3d9bda896",
-      "subcategory": "Jivanjor Adhesives"
+      "subcategory": "Jivanjor Adhesives",
+      "mediaStyle": "studio"
     },
     {
       "id": "3c3f7950-8063-4bed-b704-35695055c021",
@@ -1394,7 +1455,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/jivanjor-adhesives-4-3c3f7950.webp",
       "remoteUrl": "https://www.kattainterior.in/product/3c3f7950-8063-4bed-b704-35695055c021",
-      "subcategory": "Jivanjor Adhesives"
+      "subcategory": "Jivanjor Adhesives",
+      "mediaStyle": "studio"
     },
     {
       "id": "0ff678ca-acf7-405c-b86b-f56abd41d822",
@@ -1408,7 +1470,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/tiling-1-0ff678ca.webp",
       "remoteUrl": "https://www.kattainterior.in/product/0ff678ca-acf7-405c-b86b-f56abd41d822",
-      "subcategory": "Tile Adhesive"
+      "subcategory": "Tile Adhesive",
+      "mediaStyle": "studio"
     },
     {
       "id": "a43d928a-f979-4a3a-8901-06a4677ba33f",
@@ -1422,7 +1485,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/tiling-2-a43d928a.webp",
       "remoteUrl": "https://www.kattainterior.in/product/a43d928a-f979-4a3a-8901-06a4677ba33f",
-      "subcategory": "Tile Adhesive"
+      "subcategory": "Tile Adhesive",
+      "mediaStyle": "studio"
     },
     {
       "id": "d30ce483-e3cf-4707-8fb2-25fdfa7c816d",
@@ -1436,7 +1500,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/tiling-3-d30ce483.webp",
       "remoteUrl": "https://www.kattainterior.in/product/d30ce483-e3cf-4707-8fb2-25fdfa7c816d",
-      "subcategory": "Tile Adhesive"
+      "subcategory": "Tile Adhesive",
+      "mediaStyle": "studio"
     },
     {
       "id": "61758efb-d8f0-402a-a0d4-076f574ca2ad",
@@ -1450,7 +1515,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/tiling-4-61758efb.webp",
       "remoteUrl": "https://www.kattainterior.in/product/61758efb-d8f0-402a-a0d4-076f574ca2ad",
-      "subcategory": "Tile Adhesive"
+      "subcategory": "Tile Adhesive",
+      "mediaStyle": "studio"
     },
     {
       "id": "2ccddc79-1d00-4ef6-811d-6637a8401479",
@@ -1464,7 +1530,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/digital-push-pull-lock-1-2ccddc79.webp",
       "remoteUrl": "https://www.kattainterior.in/product/2ccddc79-1d00-4ef6-811d-6637a8401479",
-      "subcategory": "Dorset Vogue Dg 400 Push Pull Digital Door Lock 2Ccd"
+      "subcategory": "Dorset Vogue Dg 400 Push Pull Digital Door Lock 2Ccd",
+      "mediaStyle": "bleed"
     },
     {
       "id": "85340711-e4ea-4919-bab5-89fecc2cb166",
@@ -1478,7 +1545,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/digital-push-pull-lock-2-85340711.webp",
       "remoteUrl": "https://www.kattainterior.in/product/85340711-e4ea-4919-bab5-89fecc2cb166",
-      "subcategory": "Dorset Vogue Dg 402 Push Pull Digital Door Lock 8534"
+      "subcategory": "Dorset Vogue Dg 402 Push Pull Digital Door Lock 8534",
+      "mediaStyle": "bleed"
     },
     {
       "id": "51fd730c-731d-4889-8fb6-1fd1fa60b61b",
@@ -1492,7 +1560,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/digital-push-pull-lock-3-51fd730c.webp",
       "remoteUrl": "https://www.kattainterior.in/product/51fd730c-731d-4889-8fb6-1fd1fa60b61b",
-      "subcategory": "Dorset Vogue Dg 404 Push Pull Digital Door Lock 51Fd"
+      "subcategory": "Dorset Vogue Dg 404 Push Pull Digital Door Lock 51Fd",
+      "mediaStyle": "studio"
     },
     {
       "id": "9a043117-eacc-44cc-9cb4-9d33ccfb0d7f",
@@ -1506,7 +1575,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/kitchen-hardware-1-9a043117.webp",
       "remoteUrl": "https://www.kattainterior.in/product/9a043117-eacc-44cc-9cb4-9d33ccfb0d7f",
-      "subcategory": "Dorset Waste Bin 9A04"
+      "subcategory": "Dorset Waste Bin 9A04",
+      "mediaStyle": "bleed"
     },
     {
       "id": "379a4dbf-e41e-4b8f-bac6-fbb298f8b400",
@@ -1520,7 +1590,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/kitchen-hardware-2-379a4dbf.webp",
       "remoteUrl": "https://www.kattainterior.in/product/379a4dbf-e41e-4b8f-bac6-fbb298f8b400",
-      "subcategory": "Dorset Pantry Duo 379A"
+      "subcategory": "Dorset Pantry Duo 379A",
+      "mediaStyle": "studio"
     },
     {
       "id": "fb7d723c-1b62-47b0-b22c-e8b6105773b7",
@@ -1534,7 +1605,8 @@ window.KATTA_DATA = {
       "hasVariants": false,
       "image": "images/products/kitchen-hardware-3-fb7d723c.webp",
       "remoteUrl": "https://www.kattainterior.in/product/fb7d723c-1b62-47b0-b22c-e8b6105773b7",
-      "subcategory": "Dorset Corner Carousel Fb7D"
+      "subcategory": "Dorset Corner Carousel Fb7D",
+      "mediaStyle": "studio"
     },
     {
       "id": "95baf1b6-1895-4dd4-92ee-7a3e956f3fde",
@@ -1548,7 +1620,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/kitchen-hardware-4-95baf1b6.webp",
       "remoteUrl": "https://www.kattainterior.in/product/95baf1b6-1895-4dd4-92ee-7a3e956f3fde",
-      "subcategory": "Dorset Swing Tray 95Ba"
+      "subcategory": "Dorset Swing Tray 95Ba",
+      "mediaStyle": "bleed"
     },
     {
       "id": "eafd29ac-564f-451b-b6c0-80d817a1c911",
@@ -1562,7 +1635,8 @@ window.KATTA_DATA = {
       "hasVariants": true,
       "image": "images/products/door-locks-1-eafd29ac.webp",
       "remoteUrl": "https://www.kattainterior.in/product/eafd29ac-564f-451b-b6c0-80d817a1c911",
-      "subcategory": "Link Sparta Main Door Lock 6 Turn Eafd"
+      "subcategory": "Link Sparta Main Door Lock 6 Turn Eafd",
+      "mediaStyle": "studio"
     }
   ]
 };

@@ -335,11 +335,14 @@
   }
 
   /* ---------- Product Card Builder ---------- */
+  const mediaCls = (p) => `media-${p.mediaStyle || 'studio'}`;
+  const thumbCls = (p) => `is-${p.mediaStyle || 'studio'}`;
+
   function productCardHTML(p) {
     const wished = wishlist.includes(p.id);
     return `
       <article class="product-card reveal">
-        <div class="product-media" data-qv="${esc(p.id)}">
+        <div class="product-media ${mediaCls(p)}" data-qv="${esc(p.id)}">
           <img src="${esc(p.image)}" alt="${esc(p.brand + ' ' + p.name)}" loading="lazy" width="400" height="400" />
           ${p.isNew ? '<span class="product-badge">New</span>' : ''}
           <button type="button" class="product-wish" data-wish-btn="${esc(p.id)}"
@@ -517,7 +520,7 @@
       lines.push(`• ${item.qty} × ${p.brand} ${p.name} (${formatINR(sub)})`);
       return `
         <div class="drawer-item">
-          <img src="${esc(p.image)}" alt="${esc(p.name)}" />
+          <img class="${thumbCls(p)}" src="${esc(p.image)}" alt="${esc(p.name)}" />
           <div class="drawer-item-meta">
             <span class="drawer-item-brand">${esc(p.brand)}</span>
             <h4>${esc(p.name)}</h4>
@@ -578,7 +581,7 @@
       if (!p) return '';
       return `
         <div class="drawer-item">
-          <img src="${esc(p.image)}" alt="${esc(p.name)}" />
+          <img class="${thumbCls(p)}" src="${esc(p.image)}" alt="${esc(p.name)}" />
           <div class="drawer-item-meta">
             <span class="drawer-item-brand">${esc(p.brand)}</span>
             <h4>${esc(p.name)}</h4>
@@ -652,7 +655,7 @@
     const pairs = getPairRecommendations(p);
     host.innerHTML = `
       <div class="qv-grid">
-        <div class="qv-media">
+        <div class="qv-media ${mediaCls(p)}">
           <img src="${esc(p.image)}" alt="${esc(p.name)}" />
         </div>
         <div class="qv-info">
@@ -684,7 +687,7 @@
           <div class="qv-bundle-grid">
             ${pairs.map((bp) => `
               <div class="qv-bundle-item">
-                <img src="${esc(bp.image)}" alt="${esc(bp.name)}" />
+                <img class="${thumbCls(bp)}" src="${esc(bp.image)}" alt="${esc(bp.name)}" />
                 <div>
                   <strong data-qv="${esc(bp.id)}" style="cursor:pointer;">${esc(bp.brand)} ${esc(bp.name)}</strong>
                   <span>${formatINR(bp.price)}</span>
@@ -813,7 +816,7 @@
         } else {
           dropdown.innerHTML = hits.map((p) => `
             <div class="search-result-item" data-qv="${esc(p.id)}" role="option">
-              <img src="${esc(p.image)}" alt="${esc(p.name)}" />
+              <img class="${thumbCls(p)}" src="${esc(p.image)}" alt="${esc(p.name)}" />
               <div class="search-result-meta">
                 <strong>${esc(p.name)}</strong>
                 <span>${esc(p.brand)} · ${esc(p.categoryLabel)}</span>
@@ -1082,7 +1085,7 @@
             <div class="hotspot-items">
               ${resolvedPins.map((pin, i) => `
                 <div class="hotspot-item ${i === activePinIdx ? 'active' : ''}" data-pin-idx="${i}">
-                  <img src="${esc(pin.product.image)}" alt="${esc(pin.product.name)}" data-qv="${esc(pin.product.id)}" />
+                  <img class="${thumbCls(pin.product)}" src="${esc(pin.product.image)}" alt="${esc(pin.product.name)}" data-qv="${esc(pin.product.id)}" />
                   <div class="hotspot-item-meta" data-qv="${esc(pin.product.id)}">
                     <small>${esc(pin.product.brand)}</small>
                     <strong>${esc(pin.product.name)}</strong>
